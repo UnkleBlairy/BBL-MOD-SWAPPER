@@ -11,6 +11,8 @@ PAGE = "https://unkleblairy.github.io/BBL-MOD-SWAPPER/ports/"
 PORTS = [
     ("JAMBOX", "BBL Jam Box", "1.0.1", "Blairy (blairysbeatlab)", "https://github.com/UnkleBlairy/BBL-JAM-BOX",
      "Live-jamming groovebox: 6 tracks, p-locks, trig conditions, the Sample Lab.", "UNCONFIRMED"),
+    ("FELUCCA", "Felucca", "1.8.1", "Hügelton Instruments", "https://github.com/hugelton/Felucca",
+     "Four-track synth groovebox: FM, analog, wavetable and drum engines, a step sequencer and songs.", "UNCONFIRMED"),
     ("JIANT", "JIANT FM", "0.9.18", "juanjiant-bit", "https://github.com/juanjiant-bit/JIANT",
      "Six tracks, eleven synth engines, a 64-step sequencer, songs and a generator.", "UNCONFIRMED"),
     ("SLOOP", "SLOOP", "2.8.5", "isod89", "https://github.com/isod89/sloop-fm1",
@@ -71,6 +73,8 @@ SRC = "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/tree/gh-pages/source/ports
 ROWS = [(st, n, v, by, link, "GPL", f"{SRC}{st.lower()}", "porter tested") for st, n, v, by, link, what, status in PORTS] + \
        [(st, n, v, own, url, lic, f"{st}/{st}-source.zip", "untested") for st, n, v, own, url, lic, *_ in MORE]
 MIDI = {r[0] for r in MORE if r[6:7] == ["MIDI"]} | {r[0] for r in PORTS}   # (with the top four) rebuilt with MIDI (USB + the FM-1's jack), 28 Nov 2026
+# BBL Jam Box first (Blairy's), the rest A to Z, as the menu
+ROWS.sort(key=lambda r: (r[0] != "JAMBOX", r[1].casefold()))
 rows = []
 for stem, name, ver, owner, url, lic, src, stat in ROWS:
     dl = ' download' if src.endswith('.zip') else ' target="_blank" rel="noopener"'
@@ -116,7 +120,7 @@ body = f"""{css}</style>
     <li>Copy that <kbd>ROMS</kbd> folder to the top of your SD card. If the card asks, let the files go in with the ones already there.</li>
     <li>Card back in the Teensy, switch the FM-1 on, pick the port in the menu.</li>
   </ol>
-  <p class="note">Each port is three files, <kbd>NAME.R1</kbd> <kbd>NAME.R2</kbd> <kbd>NAME.R3</kbd>: keep all three. To remove a port, delete its three files from <kbd>ROMS</kbd>. The menu shows up to 160 firmwares (release 1.1).</p>
+  <p class="note">Each port is one file, <kbd>NAME.R1</kbd>. To remove a port, delete it from <kbd>ROMS</kbd>. The menu shows up to 160 ports, BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.</p>
 </section>
 
 <section class="pop" id="report">
@@ -160,8 +164,8 @@ body = f"""{css}</style>
   <ol>
     <li>Pick an FM-1 firmware whose licence allows it (GPL, MIT and the like).</li>
     <li>Press <b>COPY PROMPT</b>, paste it into your AI helper, and change the first line to the firmware's name and link.</li>
-    <li>It builds the three <kbd>.R1</kbd> <kbd>.R2</kbd> <kbd>.R3</kbd> files. Put them on your card and test them.</li>
-    <li>Send it with the <a href="#report">form above</a>: choose <b>New port</b> and attach a zip of the three files and your changed source. It goes on this page with your name on it.</li>
+    <li>It builds one <kbd>.R1</kbd> file. Put it on your card and test it.</li>
+    <li>Send it with the <a href="#report">form above</a>: choose <b>New port</b> and attach a zip of the <kbd>.R1</kbd> file and your changed source. It goes on this page with your name on it.</li>
   </ol>
   <p><button class="btn big" type="button" id="copy">COPY PROMPT</button></p>
   <pre class="prompt" id="prompt">{html.escape(prompt)}</pre>
@@ -184,7 +188,7 @@ document.getElementById('all').addEventListener('click', async (e) => {{
   const ALL = [...new Set([...document.querySelectorAll('a.btn[download][href$=".zip"]')].map(a => a.getAttribute('href')))];
   try {{
     const out = new JSZip(); let done = 0, i = 0;
-    out.file('READ ME.txt', 'BBL Mod Swapper: every port.\\r\\nCopy the ROMS folder to the top of your SD card.\\r\\nKeep all three files of each port (.R1 .R2 .R3).\\r\\nMost are untested: see ' + location.href.split('#')[0] + '\\r\\n');
+    out.file('READ ME.txt', 'BBL Mod Swapper: every port.\\r\\nCopy the ROMS folder to the top of your SD card.\\r\\nOne file per port (.R1).\\r\\nMost are untested: see ' + location.href.split('#')[0] + '\\r\\n');
     async function worker() {{
       while (i < ALL.length) {{
         const url = ALL[i++];

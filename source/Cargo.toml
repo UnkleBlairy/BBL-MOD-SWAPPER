@@ -8,7 +8,7 @@ license = "GPL-3.0-only"   # links Felucca (GPL-3.0-only), see ports/felucca/NOT
 cortex-m = "0.7.10"
 cortex-m-rt = "0.7"
 teensy4-bsp = { version = "0.6.0", features = ["rt"] }
-usb-device = "0.3.2"
+usb-device = { version = "0.3.2", features = ["control-buffer-256"] } # serial + MIDI descriptors: over 128 bytes
 usbd-serial = "0.2.2"
 embedded-sdmmc = { version = "0.10", default-features = false }
 
@@ -24,3 +24,8 @@ debug = 0
 
 [workspace]
 exclude = ["host", "vendor"]
+
+# the libraries (SD card, USB, the board's support) for size: none of them is in the audio path, and every ROM must
+# fit its smallest slot (Sloop in slot 3, with its 1 MiB save memory, after MIDI came in)
+[profile.release.package."*"]
+opt-level = "s"

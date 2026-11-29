@@ -196,6 +196,19 @@ static int midi_enqueue(uint32_t pkt, uint32_t source)
 
 static void midi_out_event(uint32_t pkt)            /* from the audio ISR */
 {
+#if BOARD_SMK37
+    {   /* the TRS jack (MIDI OUT) gets the same events, USB host or not: a USB-MIDI packet as MIDI bytes */
+        uint32_t cin = pkt & 15u, st = (pkt >> 8) & 0xFFu;
+        if (cin == 0xFu && st >= 0xF8u) {
+            smk_uart_tx_rt(st);                         /* realtime (clock, start, stop): ahead of the queue */
+        } else if (cin >= 8u && cin <= 0xEu) {
+            smk_uart_tx_put(st);
+            smk_uart_tx_put((pkt >> 16) & 0x7Fu);
+            if (cin != 0xCu && cin != 0xDu)
+                smk_uart_tx_put((pkt >> 24) & 0x7Fu);
+        }
+    }
+#endif
     if (usb.config && mo_w - mo_r < MQ) {
         midi_out_q[mo_w % MQ] = pkt;
         RING_PUBLISH();

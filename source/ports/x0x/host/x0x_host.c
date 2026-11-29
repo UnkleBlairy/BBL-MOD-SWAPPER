@@ -175,6 +175,9 @@ void plat_midi_out(uint32_t pkt)
         return;
     }
     host_moq++;
+#ifdef X0X_MIDI_PUT
+    X0X_MIDI_PUT(pkt);                               /* teensy-fm1: to the Teensy's USB MIDI */
+#endif
     if ((st & 0xF0) == 0xB0) {
         cc_last[st & 15][(pkt >> 16) & 0x7F] = (int16_t)((pkt >> 24) & 0x7F);
         cc_outs++;

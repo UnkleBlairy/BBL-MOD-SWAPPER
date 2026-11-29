@@ -50,6 +50,7 @@ mod roms;
 mod psram;
 mod sd;
 mod usbh;
+mod midi;
 
 use core::fmt::Write as _;
 use core::panic::PanicInfo;
@@ -78,6 +79,9 @@ unsafe extern "C" {
     fn teensy_raw_input(notes: u32, buttons: u32);
     fn teensy_raw_enc(hw: u32, n: i32);
     fn teensy_raw_adc(master: u32, batt: u32);
+    fn teensy_midi_in(st: u32, d1: u32, d2: u32, source: u32);
+    fn teensy_midi_link(on: u32);
+    fn teensy_midi_out(out: *mut u32, cap: u32) -> u32;
     fn teensy_leds(out: *mut u8) -> u32;
     #[cfg(fw_menu)]
     fn teensy_menu(
@@ -88,6 +92,8 @@ unsafe extern "C" {
         sel: u32,
         hint: *const core::ffi::c_char,
     );
+    #[cfg(fw_menu)]
+    fn teensy_menu_tick(ms: u32); // the selected long name scrolls
     #[cfg(fw_menu)]
     fn teensy_loading(
         title: *const core::ffi::c_char,
@@ -103,9 +109,6 @@ unsafe extern "C" {
 const FS: u32 = 44_100;
 const BLOCK: u32 = 128;
 
-/// The built-in firmware (slot 0) for the menu: name and detail. The other slots hold ROMs from the card (roms.rs).
-#[cfg(fw_menu)]
-const BUILTIN: (&[u8], &[u8]) = (b"FELUCCA", b"1.8.1\nBUILT IN");
 /// Where the slot to start goes across the reset: three places, as none is documented for this: the SNVS low-power
 /// general purpose register 0, SRC_GPR5 (Teensyduino's crash report uses it across a reset), and the last words of
 /// OCRAM2 (past everything the firmware uses; the boot ROM leaves them). The boot line ('I') shows what each held.
@@ -235,18 +238,19 @@ mod prof {
 struct Pc<'a, 'b> {
     dev: &'a mut UsbDevice<'b, usbd::BusAdapter>,
     serial: &'a mut SerialPort<'b, usbd::BusAdapter>,
+    midi: &'a mut midi::UsbMidi<'b, usbd::BusAdapter>,
 }
 #[cfg(fw_menu)]
 impl roms::Io for Pc<'_, '_> {
     fn read(&mut self, buf: &mut [u8]) -> usize {
-        self.dev.poll(&mut [&mut *self.serial]);
+        self.dev.poll(&mut [&mut *self.serial, &mut *self.midi]);
         self.serial.read(buf).unwrap_or(0)
     }
     fn write(&mut self, b: &[u8]) {
         let mut rest = b;
         let t = cycles();
         while !rest.is_empty() && cycles().wrapping_sub(t) < 600_000_000 {
-            self.dev.poll(&mut [&mut *self.serial]);
+            self.dev.poll(&mut [&mut *self.serial, &mut *self.midi]);
             if let Ok(n) = self.serial.write(rest) {
                 rest = &rest[n..];
             }
@@ -419,13 +423,18 @@ fn main() -> ! {
     bus.set_interrupts(false);
     let bus = usb_device::bus::UsbBusAllocator::new(bus);
     let mut serial = SerialPort::new(&bus);
+    let mut midi = midi::UsbMidi::new(&bus); // USB MIDI for the firmware (midi.rs)
+    let mut trs = midi::Parser::new();
+    let mut midi_link = false;
+    let (mut mo_buf, mut mo_len) = ([0u8; 64], 0usize); // MIDI out waiting for the USB endpoint
     let mut dev = UsbDeviceBuilder::new(&bus, UsbVidPid(0x1209, 0x000A))
         .strings(&[StringDescriptors::default()
             .manufacturer("teensy-fm1")
             .product(concat!("BBL Mod Swapper (", env!("TFM1_NAME"), ")"))
             .serial_number("0001")])
         .unwrap()
-        .device_class(usbd_serial::USB_CLASS_CDC)
+        .composite_with_iads() // serial + MIDI
+        .device_release(0x0200) // 2.00: the MIDI port (a new layout: the PC must not reuse the old one)
         .max_packet_size_0(64)
         .unwrap()
         .build();
@@ -438,7 +447,7 @@ fn main() -> ! {
     // keep USB alive and handle the 134-baud reboot; returns true when a terminal is listening
     macro_rules! service {
         () => {{
-            dev.poll(&mut [&mut serial]);
+            dev.poll(&mut [&mut serial, &mut midi]);
             let now = dev.state() == UsbDeviceState::Configured;
             if now && !configured {
                 dev.bus().configure();
@@ -570,10 +579,12 @@ fn main() -> ! {
     #[cfg(fw_menu)]
     let mut lib: Option<roms::Lib> = if menu { roms::Lib::open() } else { None };
     #[cfg(fw_menu)]
-    let mut cat = roms::Catalog::new();
+    static mut CAT: roms::Catalog = roms::Catalog::new();
+    #[cfg(fw_menu)]
+    let cat: &mut roms::Catalog = unsafe { &mut *core::ptr::addr_of_mut!(CAT) };
     #[cfg(fw_menu)]
     if menu {
-        cat.build(BUILTIN, lib.as_ref());
+        cat.build(lib.as_ref());
     }
     #[cfg(fw_menu)]
     let mut loading: Option<(roms::Load, usize, u32)> = None; // the copy, its entry, the percent last drawn
@@ -593,12 +604,11 @@ fn main() -> ! {
     macro_rules! draw_menu {
         () => {{
             let mut names = [core::ptr::null::<core::ffi::c_char>(); roms::MAX];
-            let mut details = [core::ptr::null::<core::ffi::c_char>(); roms::MAX];
             for i in 0..cat.n {
                 names[i] = cat.e[i].name.as_ptr() as *const core::ffi::c_char;
-                details[i] = cat.e[i].detail.as_ptr() as *const core::ffi::c_char;
             }
-            unsafe { teensy_menu(c"PICK A MOD".as_ptr(), names.as_ptr(), details.as_ptr(), cat.n as u32, sel, hint.as_ptr() as *const core::ffi::c_char) };
+            // names only (Blairy: no version or status on the menu, too cramped)
+            unsafe { teensy_menu(c"PICK A MOD".as_ptr(), names.as_ptr(), core::ptr::null(), cat.n as u32, sel, hint.as_ptr() as *const core::ffi::c_char) };
         }};
     }
     #[cfg(fw_menu)]
@@ -648,10 +658,7 @@ fn main() -> ! {
                 k = cat.e[..cat.n].iter().position(|e| e.stem == roms::LAB_HOST).unwrap_or(usize::MAX);
             }
             if menu && loading.is_none() && k < cat.n {
-                if k == 0 {
-                    menu = false;
-                    boot!();
-                } else if let Some(s) = cat.e[k].ready() {
+                if let Some(s) = cat.e[k].ready() {
                     roms::stamp(s);
                     if lab_after { reboot_to_lab(s as u32) } else { reboot_to(s as u32) };
                 } else if let (Some(l), Some(s)) = (lib.as_ref(), cat.target(k)) {
@@ -739,6 +746,7 @@ fn main() -> ! {
     let mut sent_frames: u32 = 0; // audio frames sent since link mode began
     let mut played: u32 = 0; // ... and played by the FM-1 (its 'I' report)
     let mut link_gen: u8 = 0; // the sync generation ('Z'): the FM-1's counts are from our last 'Z'
+    let mut fm1_gen: u8 = 0; // the generation the FM-1 echoes now (maybe from before our restart)
     let mut synced = false; // a report of the current generation has come back
     let mut z_at: u64 = 0; // when the last 'Z' went out
     let mut last_in = (u32::MAX, u32::MAX, u32::MAX); // the FM-1's last notes, buttons, ADCs: applied on change
@@ -846,8 +854,8 @@ fn main() -> ! {
                     let mut out = Text::new();
                     #[cfg(fw_menu)] // card setup only in the menu slot (JIANT's ITCM is full)
                     if line.get(1) == Some(&b'1') { sd::setup(&mut out); } else { sd::report(&mut out); }
-                    #[cfg(not(fw_menu))]
-                    sd::report(&mut out);
+                    #[cfg(not(fw_menu))] // the report only in the menu slot too (room: Sloop in slot 3)
+                    let _ = write!(out, "SD report: in the menu\n");
                     if mux && !direct { ring.packet(b'T', &[out.as_bytes()]); } else { send!(out.as_bytes()); }
                     next = clock.now() + period;
                 }
@@ -855,9 +863,9 @@ fn main() -> ! {
                 #[cfg(fw_menu)]
                 Some(b'U') if (!mux || direct) && menu && loading.is_none() => {
                     if let Some(l) = lib.as_ref() {
-                        let mut io = Pc { dev: &mut dev, serial: &mut serial };
+                        let mut io = Pc { dev: &mut dev, serial: &mut serial, midi: &mut midi };
                         roms::upload(l, line[1..].trim_ascii(), &mut io);
-                        cat.build(BUILTIN, Some(l));
+                        cat.build(Some(l));
                         sel = sel.min(cat.n as u32 - 1);
                         draw_menu!();
                     } else {
@@ -869,7 +877,7 @@ fn main() -> ! {
                 #[cfg(fw_menu)]
                 Some(b'Z') if menu && loading.is_none() => {
                     let r = roms::remove(lib.as_ref(), &line[1..]);
-                    cat.build(BUILTIN, lib.as_ref());
+                    cat.build(lib.as_ref());
                     sel = sel.min(cat.n as u32 - 1);
                     draw_menu!();
                     let mut l = Line::new();
@@ -880,7 +888,7 @@ fn main() -> ! {
                 #[cfg(fw_menu)]
                 Some(b'Y') if menu && loading.is_none() => {
                     lib = roms::Lib::open();
-                    cat.build(BUILTIN, lib.as_ref());
+                    cat.build(lib.as_ref());
                     sel = sel.min(cat.n as u32 - 1);
                     set_hint!(if lib.is_some() { "SELECT\x04\x05\tPLAY\x01" } else { "NO CARD\tPLAY\x01" });
                     draw_menu!();
@@ -1000,6 +1008,44 @@ fn main() -> ! {
             direct = true;
             command!(b"L");
         }
+        // MIDI over the Teensy's USB (midi.rs): the PC's into the firmware, the firmware's out to the PC
+        // (not while the menu is up: no firmware runs then)
+        {
+            // every pass, not on change: the firmware's start-up clears its own copy (usb.config) after the PC
+            // may already have connected
+            midi_link = configured;
+            if !menu {
+                unsafe { teensy_midi_link(midi_link as u32) };
+            }
+            let mut mb = [0u8; 64];
+            let n = midi.read(&mut mb);
+            if !menu {
+                for p in mb[..n].chunks_exact(4) {
+                    if let Some((st, d1, d2)) = midi::usb_in_to_msg(p) {
+                        unsafe { teensy_midi_in(st as u32, d1 as u32, d2 as u32, 1) };
+                    }
+                }
+                if midi_link {
+                    if mo_len == 0 {
+                        let mut ev = [0u32; 16];
+                        let k = unsafe { teensy_midi_out(ev.as_mut_ptr(), 16) } as usize;
+                        for (i, e) in ev[..k].iter().enumerate() {
+                            mo_buf[i * 4..i * 4 + 4].copy_from_slice(&e.to_le_bytes());
+                        }
+                        mo_len = k * 4;
+                    }
+                    if mo_len > 0 && midi.write(&mo_buf[..mo_len]) {
+                        mo_len = 0;
+                    }
+                } else {
+                    mo_len = 0;
+                }
+            }
+        }
+        #[cfg(fw_menu)]
+        if menu && loading.is_none() && !lab.open {
+            unsafe { teensy_menu_tick(ms!()) };
+        }
         // a ROM copy in progress: one step per pass (an erase is ~0.2 s), the screen redrawn as the percent moves
         #[cfg(fw_menu)]
         if let Some((ld, k, shown)) = loading.as_mut() {
@@ -1015,7 +1061,7 @@ fn main() -> ! {
                 }
                 roms::Phase::Failed(why) => {
                     loading = None;
-                    cat.build(BUILTIN, lib.as_ref());
+                    cat.build(lib.as_ref());
                     set_hint!("COPY FAILED ", why);
                     draw_menu!();
                 }
@@ -1119,7 +1165,12 @@ fn main() -> ! {
             }
             // link: the sync, what changed on the screen, and the LEDs
             if link && !synced && (z_at == 0 || clock.now() - z_at > hz / 2) && ring.free() > 16 {
+                // never the number the FM-1 still echoes: after our restart it may be our new first one, and its
+                // counts (from before) would look like a sync that never happened (the FM-1 then waits on its splash)
                 link_gen = link_gen.wrapping_add(1).max(1);
+                if link_gen == fm1_gen {
+                    link_gen = link_gen.wrapping_add(1).max(1);
+                }
                 sent_frames = 0;
                 played = 0;
                 ring.packet(b'Z', &[&[link_gen]]);
@@ -1360,12 +1411,29 @@ fn main() -> ! {
                                     }
                                     fm1_under = u16at(23);
                                     fm1_fifo = u16at(25);
+                                    fm1_gen = body[29];
                                     if len >= 30 && body[29] == link_gen {
-                                        synced = true;
-                                        played = u32at(19);
-                                        last_report = clock.now();
+                                        if u32at(19).wrapping_sub(sent_frames) < 1 << 31 && u32at(19) != sent_frames
+                                            && u32at(19).wrapping_sub(sent_frames) > 8192
+                                        {
+                                            synced = false; // played far ahead of what we sent: not our 'Z's counts
+                                        } else {
+                                            synced = true;
+                                            played = u32at(19);
+                                            last_report = clock.now();
+                                        }
                                     }
                                     reports += 1;
+                                }
+                                b'M' => {
+                                    // the FM-1's TRS jack: raw MIDI bytes (the terminal reads UART1)
+                                    for &b in body {
+                                        if let Some((st, d1, d2)) = trs.byte(b) {
+                                            if !menu {
+                                                unsafe { teensy_midi_in(st as u32, d1 as u32, d2 as u32, 2) };
+                                            }
+                                        }
+                                    }
                                 }
                                 b'R' => {
                                     unsafe { teensy_redraw() };

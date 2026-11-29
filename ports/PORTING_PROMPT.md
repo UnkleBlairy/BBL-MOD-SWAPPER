@@ -22,7 +22,7 @@ How a port works:
   ports/<name>/web/emu/felucca_teensy.c and change only what the Teensy needs:
   - one core: the firmware's second-core jobs run inline
   - the screen: track changed rows as spans for the FM-1 link (copy x0x's or sloop's code)
-  - the SPI NOR (saves): real flash in the ROM's own slot, below its tag (build.rs `nor`), or RAM if it has none
+  - the SPI NOR (saves): real flash in the mod slot, below its tag (build.rs `nor`), or RAM if it has none
   - flash objects read in place (samples, presets) come from the image in program flash
   - no console, no getenv, no threads, no clock_gettime (stub them as the other ports do)
 - MIDI (every port should have it): the Teensy's USB is a MIDI port and the FM-1's TRS jack (MIDI IN) is passed on.
@@ -42,7 +42,7 @@ How a port works:
 What I want from you:
 1. Clone the repo and the firmware. Check its licence and tell me if it can't be ported.
 2. Port it, build it with source/build.sh, and fix every error.
-3. It must build for all three slots: roms/<STEM>.R1, .R2 and .R3.
+3. It must build for the mod slot: roms/<STEM>.R1 (TFM1_SLOT=1; one file, all the room the slot has).
 4. Tell me which files to copy to my SD card's ROMS folder, and what to test, MIDI included: with the Teensy plugged
    into a computer it shows up as the MIDI device "BBL Mod Swapper (<name>)"; send it notes and clock, play the FM-1's
    keys and check MIDI comes back; and MIDI into the FM-1's TRS jack.
@@ -53,4 +53,4 @@ Ask me before you change anything outside ports/<name>/, build.rs and build.sh.
 
 ## When it works
 
-Test it on your Mod Swapper, then post it: open a [New port](https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/issues/new?template=new-port.yml) issue and drag in a zip with the three `.R` files and your `ports/<name>/` folder.
+Test it on your Mod Swapper, then post it: open a [New port](https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/issues/new?template=new-port.yml) issue and drag in a zip with the `.R1` file and your `ports/<name>/` folder.

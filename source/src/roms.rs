@@ -1,9 +1,10 @@
 //! The ROM library (menu slot only): firmware images on the SD card in ROMS/, copied into the Teensy's flash slots
 //! when picked, and started from there.
 //!
-//! Flash: slot 0 (0x60000000) is Felucca plus this menu. Slots 1..3 are a cache of ROMs from the card. Each image is
-//! linked for one slot address, so the card holds one file per slot: ROMS/<STEM>.R1, .R2, .R3. A file is a 512-byte
-//! header (below) then the image, from the slot's first byte.
+//! Flash: slot 0 (0x60000000) is this menu, on its own (no firmware built in). Slot 1, the rest of the flash, holds
+//! one mod at a time: the one picked, copied from the card (a few seconds) unless it is there already. Each image is
+//! linked for slot 1, so the card holds one file per mod: ROMS/<STEM>.R1, a 512-byte header (below) then the image,
+//! from the slot's first byte. (Release 1's three slots, and its FM1ROM01 files, are gone: those files are not shown.)
 //!
 //! The last 4 KB sector of each slot is its tag: a copy of the header of the ROM in it, then a log of u32 use stamps
 //! (each start programs the next free word with a number higher than any before, so the least recently used slot is
@@ -15,10 +16,10 @@ use embedded_sdmmc::{Mode, RawDirectory, RawFile, VolumeIdx, VolumeManager};
 
 use crate::{flashw, sd};
 
-pub const BASE: [u32; 4] = [0x6000_0000, 0x6020_0000, 0x6040_0000, 0x6060_0000];
-pub const END: [u32; 4] = [0x6020_0000, 0x6040_0000, 0x6060_0000, 0x607C_0000];
-pub const NSLOT: usize = 4;
-const MAGIC: &[u8; 8] = b"FM1ROM01";
+pub const BASE: [u32; 2] = [0x6000_0000, 0x6020_0000];
+pub const END: [u32; 2] = [0x6020_0000, 0x607C_0000];
+pub const NSLOT: usize = 2;
+const MAGIC: &[u8; 8] = b"FM1ROM02";
 const HDR: usize = 512;
 
 pub fn tag_at(s: usize) -> u32 {
@@ -199,7 +200,7 @@ impl Entry {
     }
 }
 
-pub const MAX: usize = 16;
+pub const MAX: usize = 160; // every ROM on the card (was 16 in release 1)
 /// The menu's SAMPLE LAB: starts the mod that hosts it (the Jam Box) with its Sample Lab open.
 pub const LAB_STEM: [u8; 8] = *b"\0SMPLAB\0";
 pub const LAB_HOST: [u8; 8] = *b"JAMBOX\0\0";
@@ -239,14 +240,9 @@ impl Catalog {
         Some(&mut self.e[i])
     }
 
-    /// Entry 0 is the built-in firmware (slot 0); then the flash slots, then the card's ROMS/.
-    pub fn build(&mut self, builtin: (&[u8], &[u8]), lib: Option<&Lib>) {
-        self.n = 1;
-        self.e[0] = Entry::empty();
-        self.e[0].stem = *b"\0BUILTIN";
-        self.e[0].slot = Some(0);
-        cstr_copy(&mut self.e[0].name, builtin.0);
-        cstr_copy(&mut self.e[0].detail, builtin.1);
+    /// The mod in the flash slot, then the card's ROMS/; the Jam Box first (Blairy's), the rest A to Z.
+    pub fn build(&mut self, lib: Option<&Lib>) {
+        self.n = 0;
         for s in 1..NSLOT {
             let si = slot_info(s);
             if let Some(h) = si.hdr {
@@ -260,11 +256,12 @@ impl Catalog {
         }
         if let Some(lib) = lib {
             // file names first (the directory is locked while it is walked), then their headers
-            let mut found: [([u8; 12], u8); 24] = [([0; 12], 0); 24];
+            static mut FOUND: [([u8; 12], u8); 512] = [([0; 12], 0); 512];
+            let found: &mut [([u8; 12], u8); 512] = unsafe { &mut *core::ptr::addr_of_mut!(FOUND) };
             let mut nf = 0;
             let _ = lib.vm.iterate_dir(lib.roms, |d| {
                 let ext = d.name.extension();
-                if !d.attributes.is_directory() && ext.len() == 2 && ext[0] == b'R' && (b'1'..=b'3').contains(&ext[1]) && nf < found.len() {
+                if !d.attributes.is_directory() && ext.len() == 2 && ext[0] == b'R' && ext[1] == b'1' && nf < found.len() {
                     let mut nm = [0u8; 12];
                     let b = d.name.base_name();
                     nm[..b.len()].copy_from_slice(b);
@@ -297,7 +294,7 @@ impl Catalog {
                 }
             }
         }
-        for e in self.e[1..self.n].iter_mut() {
+        for e in self.e[..self.n].iter_mut() {
             upper(&mut e.name);
             let mut d = [0u8; 33];
             let v = e.card_ver.iter().position(|&c| c == 0).unwrap_or(16);
@@ -315,6 +312,8 @@ impl Catalog {
             cstr_copy(&mut e.detail, b"RECORD + TRIM\nIN THE JAM BOX");
             self.n += 1;
         }
+        let first = |e: &Entry| e.stem != LAB_HOST; // (false sorts first)
+        self.e[..self.n].sort_unstable_by(|a, b| (first(a), a.name).cmp(&(first(b), b.name)));
     }
 
     /// The flash slot a ROM from the card goes to: the stale one it is already in, else an empty one, else the least

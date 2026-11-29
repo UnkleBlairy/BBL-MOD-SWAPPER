@@ -752,3 +752,29 @@ EXPORT uint32_t web_screen_draws(void) { return web_draws; }
 EXPORT uint32_t web_now_ms(void) { return fm1_ms; }
 EXPORT uint32_t web_playing(void) { return song.playing; }
 EXPORT uint32_t web_sample_rate(void) { return FS; }
+
+/* ---------------------------------------------------------------- MIDI (teensy-fm1) --- */
+/* The runtime (src/main.rs) hands in whole messages from the FM-1's TRS jack (source 2, via the terminal's 'M'
+ * packets) and from the Teensy's own USB MIDI port (source 1), and takes the firmware's MIDI out for USB.
+ * usb.config stands in for "a USB MIDI host is there", as on the FM-1 itself. */
+EXPORT void teensy_midi_in(uint32_t st, uint32_t d1, uint32_t d2, uint32_t source)
+{
+    if (st >= 0xF8u) {
+        if (st == 0xF8u || st == 0xFAu || st == 0xFBu || st == 0xFCu)
+            (void)midi_enqueue(0xFu | st << 8, source);
+        return;
+    }
+    if (st < 0x80u || st >= 0xF0u)
+        return;
+    (void)midi_enqueue((st >> 4) | st << 8 | (d1 & 127u) << 16 | (d2 & 127u) << 24, source);
+}
+EXPORT void teensy_midi_link(uint32_t on) { usb.config = on ? 1u : 0u; }
+EXPORT uint32_t teensy_midi_out(uint32_t *out, uint32_t cap)   /* USB-MIDI event packets, oldest first */
+{
+    uint32_t n = 0;
+    while (n < cap && mo_r != mo_w) {
+        out[n++] = midi_out_q[mo_r % MQ];
+        mo_r++;
+    }
+    return n;
+}

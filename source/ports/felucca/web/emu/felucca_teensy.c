@@ -604,15 +604,23 @@ static void mn_bottom(const char *hint)
     }
     cv_blit(0, 212);
 }
-/* one row strip (y0 .. y0 + MN_ROW_P): a name, and on the right the details ("version\nstatus", small) */
-static void mn_row(uint32_t r, const char *name, const char *detail, int on, int big_detail)
+/* one row strip (y0 .. y0 + MN_ROW_P): a name (moved left by off: the selected long name scrolls), and on the right the
+ * details ("version\nstatus", small; the menu passes none now: names only) */
+#define MN_TXT_X 16
+#define MN_TXT_R 218                                /* a name shows between MN_TXT_X and this; past it, it is cut */
+static void mn_row_at(uint32_t r, const char *name, const char *detail, int on, int big_detail, uint32_t off)
 {
-    uint16_t ink = on ? M_BG : M_INK, dim = on ? M_BG : M_DIM;
+    uint16_t ink = on ? M_BG : M_INK, dim = on ? M_BG : M_DIM, bar = on ? M_PINK : M_BG;
     cv_begin(240, MN_ROW_P, M_BG);
     if (on)
         cv_rect(8, 0, 218, (int32_t)MN_ROW_P - 4, M_PINK);
-    if (name)
-        mb_text(16, 5, name, 2, 4, 2, ink);
+    if (name) {
+        mb_text(MN_TXT_X - (int32_t)off, 5, name, 2, 4, 2, ink);
+        cv_rect(0, 0, 8, (int32_t)MN_ROW_P, M_BG);  /* the name cut at both ends, the bar's edges kept */
+        cv_rect(8, 0, MN_TXT_X - 8, (int32_t)MN_ROW_P - 4, bar);
+        cv_rect(MN_TXT_R, 0, 226 - MN_TXT_R, (int32_t)MN_ROW_P - 4, bar);
+        cv_rect(226, 0, 14, (int32_t)MN_ROW_P, M_BG);
+    }
     if (detail && big_detail)
         mb_text(16, 5, detail, 2, 4, 2, ink);
     else if (detail) {
@@ -633,6 +641,32 @@ static void mn_row(uint32_t r, const char *name, const char *detail, int on, int
     }
     cv_blit(0, MN_ROW_Y + r * MN_ROW_P);
 }
+static void mn_row(uint32_t r, const char *name, const char *detail, int on, int big_detail)
+{
+    mn_row_at(r, name, detail, on, big_detail, 0);
+}
+/* the selected name, when too long for its row, scrolls (teensy_menu_tick): a pause, slide to its end, a pause, back */
+static char mn_sel[40];
+static uint32_t mn_sel_row = ~0u, mn_sel_w, mn_sel_t0, mn_sel_off, mn_sel_new;
+EXPORT void teensy_menu_tick(uint32_t ms)
+{
+    const uint32_t room = MN_TXT_R - MN_TXT_X, hold = 1200u, px_ms = 25u;
+    uint32_t over, run, t, off;
+    if (mn_sel_row >= MN_ROWS || mn_sel_w <= room)
+        return;
+    if (mn_sel_new) {
+        mn_sel_new = 0;
+        mn_sel_t0 = ms;
+    }
+    over = mn_sel_w - room + 4u;
+    run = hold + over * px_ms + hold;
+    t = (ms - mn_sel_t0) % run;
+    off = t < hold ? 0u : t < hold + over * px_ms ? (t - hold) / px_ms : over;
+    if (off == mn_sel_off)
+        return;
+    mn_sel_off = off;
+    mn_row_at(mn_sel_row, mn_sel, 0, 1, 0, off);
+}
 EXPORT void teensy_menu(const char *title, const char *const *names, const char *const *details, uint32_t n,
                         uint32_t sel, const char *hint)
 {
@@ -645,6 +679,15 @@ EXPORT void teensy_menu(const char *title, const char *const *names, const char 
     for (i = 0; i < MN_ROWS; i++) {
         uint32_t k = top + i;
         mn_row(i, k < n ? names[k] : 0, k < n && details ? details[k] : 0, k == sel, 0);
+        if (k == sel && k < n) {                    /* the selected one, for the scrolling */
+            uint32_t m = 0;
+            while (m < sizeof mn_sel - 1u && names[k][m]) { mn_sel[m] = names[k][m]; m++; }
+            mn_sel[m] = 0;
+            mn_sel_row = i;
+            mn_sel_w = mb_w(mn_sel, 2, 2);
+            mn_sel_off = 0;
+            mn_sel_new = 1;
+        }
     }
     /* the scroll bar, over the rows' right edge (as the Lab's) */
     if (n > MN_ROWS) {
@@ -808,3 +851,29 @@ EXPORT uint32_t web_screen_draws(void) { return web_draws; }
 EXPORT uint32_t web_now_ms(void) { return fm1_ms; }
 EXPORT uint32_t web_playing(void) { return song.playing; }
 EXPORT uint32_t web_sample_rate(void) { return FS; }
+
+/* ---------------------------------------------------------------- MIDI (teensy-fm1) --- */
+/* The runtime (src/main.rs) hands in whole messages from the FM-1's TRS jack (source 2, via the terminal's 'M'
+ * packets) and from the Teensy's own USB MIDI port (source 1), and takes the firmware's MIDI out for USB.
+ * usb.config stands in for "a USB MIDI host is there", as on the FM-1 itself. */
+EXPORT void teensy_midi_in(uint32_t st, uint32_t d1, uint32_t d2, uint32_t source)
+{
+    if (st >= 0xF8u) {
+        if (st == 0xF8u || st == 0xFAu || st == 0xFBu || st == 0xFCu)
+            (void)midi_enqueue(0xFu | st << 8, source);
+        return;
+    }
+    if (st < 0x80u || st >= 0xF0u)
+        return;
+    (void)midi_enqueue((st >> 4) | st << 8 | (d1 & 127u) << 16 | (d2 & 127u) << 24, source);
+}
+EXPORT void teensy_midi_link(uint32_t on) { usb.config = on ? 1u : 0u; }
+EXPORT uint32_t teensy_midi_out(uint32_t *out, uint32_t cap)   /* USB-MIDI event packets, oldest first */
+{
+    uint32_t n = 0;
+    while (n < cap && mo_r != mo_w) {
+        out[n++] = midi_out_q[mo_r % MQ];
+        mo_r++;
+    }
+    return n;
+}

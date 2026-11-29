@@ -1285,6 +1285,11 @@ static void keyboard_block(void)
 }
 
 /* -------------------------------------------------------- sequencer --- */
+/* MIDI clock out (USB, and the SMK's TRS jack): with its own clock (CLK INT) the Jam Box sends Start at PLAY, 24 clocks
+ * a beat at BPM while it plays (events_block), Stop at STOP; following a clock (USB / TRS) it sends none of them */
+#define CLKO_UNIT ((uint32_t)FS * 60u)                /* clko_acc counts samples x BPM x 24; a clock each CLKO_UNIT */
+static uint32_t clko_acc;
+
 static void seq_start(void)
 {
     uint32_t i;
@@ -1308,6 +1313,10 @@ static void seq_start(void)
     clk_pos = CLK_START;                           /* the metronome's first beat with step 0 */
     mg_ov_n = 0;                                   /* (SIMPLE: the FX lane's locks off) */
     song.playing = 1;
+    if (!song.g[G_CLOCK]) {
+        midi_out_event(0x0Fu | 0xFAu << 8);           /* MIDI Start, then the first clock in the first block */
+        clko_acc = CLKO_UNIT;
+    }
     perf_start();                                  /* perform.c: its 1/16 grid too */
 }
 
@@ -1346,6 +1355,8 @@ static void sl_stop(track_t *t);                        /* (slide.c) */
 static void seq_stop(void)
 {
     uint32_t i;
+    if (song.playing && !song.g[G_CLOCK])
+        midi_out_event(0x0Fu | 0xFCu << 8);           /* MIDI Stop */
     song.playing = 0;
     mg_ov_n = 0;                                   /* (SIMPLE: the FX lane's locks off) */
     cin_left = 0;                                  /* (a count-in: cancelled, nothing recorded) */
@@ -2126,6 +2137,14 @@ static void events_block(uint32_t n)
                 midi_clock.tempo_valid = 0;
             } else
                 seq_n = midi_clock_advance(fm1_ms);
+        }
+    }
+    if (!clock_mode && song.playing) {                /* MIDI clock out, 24 a beat (see clko_acc) */
+        uint32_t bpm = song.g[G_BPM] >= 40 ? (uint32_t)song.g[G_BPM] : 120u;
+        clko_acc += n * bpm * 24u;
+        while (clko_acc >= CLKO_UNIT) {
+            clko_acc -= CLKO_UNIT;
+            midi_out_event(0x0Fu | 0xF8u << 8);
         }
     }
     if (aud_req)

@@ -37,6 +37,10 @@ static int clock_gettime(int c, struct timespec *t) { (void)c; t->tv_sec = 0; t-
 
 static void web_audio(const int32_t *blk, uint32_t n);
 static void web_said(const uint8_t *p, uint32_t n) { (void)p; (void)n; }   /* no screen reader */
+/* teensy-fm1: MIDI out to the Teensy's USB MIDI port (teensy_midi_out takes it) */
+#define TMQ 64u
+static uint32_t tmo_q[TMQ], tmo_w, tmo_r;
+#define X0X_MIDI_PUT(p) do { if (tmo_w - tmo_r < TMQ) tmo_q[tmo_w++ % TMQ] = (p); } while (0)
 #include "../../host/x0x_host.c"
 
 #undef __attribute__
@@ -200,3 +204,26 @@ EXPORT void web_enc(uint32_t role, int32_t n)
         enc_acc[role] += n;
 }
 EXPORT void web_master(uint32_t v) { teensy_raw_adc(v, 0); }
+
+/* ---------------------------------------------------------------- MIDI (teensy-fm1) --- */
+/* The runtime (src/main.rs) hands in whole messages from the FM-1's TRS jack and the Teensy's USB MIDI port, and
+ * takes X0X's MIDI out for USB. The host's in queue (min_q, as its "midi" command) and out queue (host_moq: the
+ * computer takes what was sent) stand in for usb.c's. */
+EXPORT void teensy_midi_in(uint32_t st, uint32_t d1, uint32_t d2, uint32_t source)
+{
+    (void)source;
+    if (st >= 0xF8u ? !(st == 0xF8u || st == 0xFAu || st == 0xFBu || st == 0xFCu) : (st < 0x80u || st >= 0xF0u))
+        return;
+    if (mi_w - mi_r >= MQ)
+        return;
+    min_q[mi_w++ % MQ] = (st >= 0xF0u ? 0x0Fu : st >> 4) | st << 8 | (d1 & 127u) << 16 | (d2 & 127u) << 24;
+}
+EXPORT void teensy_midi_link(uint32_t on) { (void)on; }
+EXPORT uint32_t teensy_midi_out(uint32_t *out, uint32_t cap)
+{
+    uint32_t n = 0;
+    while (n < cap && tmo_r != tmo_w)
+        out[n++] = tmo_q[tmo_r++ % TMQ];
+    host_moq = 0;
+    return n;
+}

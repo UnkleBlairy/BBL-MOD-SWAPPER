@@ -9,10 +9,12 @@
 //! checks both files, then writes the pack back into the flash a sector at a time, skipping every sector the flash
 //! already has the same, then the RAM.
 //!
-//! On the card: STATES/<STEM>/01.SST .. 16.SST, a 512-byte header, then the three ranges one after the other.
+//! On the card: STATES/<STEM>/S0001.SST .. S9999.SST (the older 01.SST .. 16.SST still read), a 512-byte header, then
+//! the three ranges one after the other. As many as the card holds (the list keeps MAX); the newest has the highest number.
 //!   0 "FM1STATE", 8 u32 version 1, 12 u32 the ROM's CRC (its tag, roms.rs), 16 u32 the body's CRC-32,
 //!   20 3 x (u32 address, u32 length), 44 char stem[8], 52 u32 smem offset (in the save memory), 56 u32 smem length,
-//!   60 u32 the pack's CRC (its name; smem length 0: no pack)
+//!   60 u32 the pack's CRC (its name; smem length 0: no pack), 64 char label[12] (its name as shown; 0: none, an old
+//!   numbered one: "SAVE 01")
 //! A state is used only by the very same build (the ROM CRC and the three ranges): anything else reads as OLD.
 //! A load reads the file twice: once to check the CRC (nothing changed yet), then into the mod's memory.
 
@@ -22,7 +24,9 @@ use crate::lab::Vm;
 
 include!(concat!(env!("OUT_DIR"), "/fwcfg.rs"));
 
-pub const SLOTS: usize = 16;
+/// The most states the list keeps (2 bytes each in the Lab).
+pub const MAX: usize = 999;
+pub const LABEL: usize = 12;
 const HDR: usize = 512;
 const MAGIC: &[u8; 8] = b"FM1STATE";
 const SAVE_CHUNK: usize = 8192; // ~35 ms of card writing a step: the FM-1 link goes on between steps
@@ -73,9 +77,9 @@ fn hdr_smem(h: &[u8]) -> Option<(u32, u32)> {
 /// The running ROM's CRC, from its tag (0 without one).
 fn rom_crc() -> u32 {
     let t = unsafe { core::slice::from_raw_parts(TAG_ADDR as *const u8, 20) };
-    if &t[..8] == b"FM1ROM01" { u32::from_le_bytes([t[16], t[17], t[18], t[19]]) } else { 0 }
+    if &t[..8] == b"FM1ROM02" { u32::from_le_bytes([t[16], t[17], t[18], t[19]]) } else { 0 }
 }
-fn header(crc: u32, sm: (u32, u32), pcrc: u32) -> [u8; HDR] {
+fn header(crc: u32, sm: (u32, u32), pcrc: u32, label: &[u8; LABEL]) -> [u8; HDR] {
     let mut h = [0u8; HDR];
     h[..8].copy_from_slice(MAGIC);
     h[8..12].copy_from_slice(&1u32.to_le_bytes());
@@ -90,11 +94,12 @@ fn header(crc: u32, sm: (u32, u32), pcrc: u32) -> [u8; HDR] {
     h[52..56].copy_from_slice(&sm.0.to_le_bytes());
     h[56..60].copy_from_slice(&sm.1.to_le_bytes());
     h[60..64].copy_from_slice(&pcrc.to_le_bytes());
+    h[64..64 + LABEL].copy_from_slice(label);
     h
 }
 /// The header is this build's (all but the body's CRC).
 fn ours(h: &[u8]) -> bool {
-    let me = header(0, (0, 0), 0);
+    let me = header(0, (0, 0), 0, &[0; LABEL]);
     h.len() >= HDR && h[..16] == me[..16] && h[20..52] == me[20..52]
 }
 
@@ -121,11 +126,44 @@ fn crc_add(mut c: u32, b: &[u8]) -> u32 {
     c
 }
 
-fn name(slot: usize) -> [u8; 6] {
-    let mut n = *b"00.SST";
-    n[0] += ((slot + 1) / 10) as u8;
-    n[1] += ((slot + 1) % 10) as u8;
-    n
+/// A state's code: 1..=9999 for S0001.SST .., OLDNUM | n for the older numbered 01.SST .. 99.SST.
+pub const OLDNUM: u16 = 0x8000;
+/// Its file name (and how long it is).
+pub fn fname(code: u16) -> ([u8; 12], usize) {
+    let mut n = [0u8; 12];
+    let k = code & !OLDNUM;
+    if code & OLDNUM != 0 {
+        n[..6].copy_from_slice(b"00.SST");
+        n[0] += (k / 10 % 10) as u8;
+        n[1] += (k % 10) as u8;
+        (n, 6)
+    } else {
+        n[..9].copy_from_slice(b"S0000.SST");
+        for i in 0..4 {
+            n[4 - i] += (k / 10u16.pow(i as u32) % 10) as u8;
+        }
+        (n, 9)
+    }
+}
+fn code_of(e: &embedded_sdmmc::DirEntry) -> Option<u16> {
+    if e.attributes.is_directory() || e.name.extension() != b"SST" {
+        return None;
+    }
+    let b = e.name.base_name();
+    let num = |d: &[u8]| d.iter().try_fold(0u16, |v, &c| c.is_ascii_digit().then(|| v * 10 + (c - b'0') as u16));
+    match b.len() {
+        2 => num(b).filter(|&n| n > 0).map(|n| OLDNUM | n),
+        5 if b[0] == b'S' => num(&b[1..]).filter(|&n| n > 0),
+        _ => None,
+    }
+}
+/// The label an old numbered state shows: "SAVE 01".
+pub fn old_label(code: u16) -> [u8; LABEL] {
+    let mut l = [b' '; LABEL];
+    l[..7].copy_from_slice(b"SAVE 00");
+    l[5] += ((code & !OLDNUM) / 10 % 10) as u8;
+    l[6] += ((code & !OLDNUM) % 10) as u8;
+    l
 }
 
 /// STATES/<STEM>/, made when `make` and missing.
@@ -149,38 +187,74 @@ fn dir(vm: &Vm, vol: RawVolume, make: bool) -> Option<RawDirectory> {
     d
 }
 
-#[derive(Clone, Copy, PartialEq)]
-pub enum Slot {
-    Empty,
-    Used,
-    Old, // a state of another build of this mod: not loadable
+/// The states on the card, newest first (the numbered ones, the oldest, last), into `out`: how many, and the number
+/// the next new one gets. Only the folder is read (no file opened: quick, however many there are).
+pub fn list(vm: &Vm, vol: RawVolume, out: &mut [u16; MAX]) -> (usize, u16) {
+    let mut n = 0usize;
+    let mut top = 0u16;
+    if let Some(d) = dir(vm, vol, false) {
+        let _ = vm.iterate_dir(d, |e| {
+            if let Some(c) = code_of(e) {
+                if c & OLDNUM == 0 {
+                    top = top.max(c);
+                }
+                if n < MAX {
+                    out[n] = c;
+                    n += 1;
+                }
+            }
+            core::ops::ControlFlow::Continue(())
+        });
+        let _ = vm.close_dir(d);
+    }
+    // newest first: the S numbers high to low, then the numbered ones 16 .. 01
+    let key = |c: u16| if c & OLDNUM != 0 { (c & !OLDNUM) as u32 } else { 0x10000 + c as u32 };
+    for i in 1..n {
+        // (insertion: small, and the folder is mostly in order already)
+        let mut j = i;
+        while j > 0 && key(out[j - 1]) < key(out[j]) {
+            out.swap(j - 1, j);
+            j -= 1;
+        }
+    }
+    (n, (top + 1).min(9999))
 }
 
-/// What the 16 slots hold.
-pub fn scan(vm: &Vm, vol: RawVolume) -> [Slot; SLOTS] {
-    let mut out = [Slot::Empty; SLOTS];
-    let Some(d) = dir(vm, vol, false) else { return out };
-    for (k, o) in out.iter_mut().enumerate() {
-        let n = name(k);
-        let Ok(f) = vm.open_file_in_dir(d, core::str::from_utf8(&n).unwrap(), Mode::ReadOnly) else { continue };
-        let mut h = [0u8; HDR];
-        let mut got = 0;
-        while got < HDR {
-            match vm.read(f, &mut h[got..]) {
-                Ok(0) | Err(_) => break,
-                Ok(m) => got += m,
-            }
-        }
-        let len = vm.file_length(f).unwrap_or(0);
-        let sm = if got == HDR { hdr_smem(&h) } else { None };
-        *o = match sm {
-            Some(_) if ours(&h) && len == HDR as u32 + body_len() => Slot::Used,
-            _ => Slot::Old,
-        };
-        let _ = vm.close_file(f);
+/// One state's label and whether this build can load it (the header read: one file opened).
+pub fn info(vm: &Vm, vol: RawVolume, code: u16) -> Option<([u8; LABEL], bool)> {
+    let (n, nl) = fname(code);
+    let f = open_in(vm, vol, &n[..nl], Mode::ReadOnly).ok()?;
+    let mut h = [0u8; HDR];
+    let got = read_all(vm, f, &mut h);
+    let len = vm.file_length(f).unwrap_or(0);
+    let _ = vm.close_file(f);
+    let ok = got && hdr_smem(&h).is_some() && ours(&h) && len == HDR as u32 + body_len();
+    let mut l = [0u8; LABEL];
+    if got {
+        l.copy_from_slice(&h[64..64 + LABEL]);
     }
+    if l[0] == 0 || l.iter().any(|&c| !(c == b' ' || c == b'-' || c == b'_' || c.is_ascii_uppercase() || c.is_ascii_digit())) {
+        l = if code & OLDNUM != 0 { old_label(code) } else { *b"SAVE        " };
+    }
+    Some((l, ok))
+}
+
+/// A new label in the state's header (nothing else changes).
+pub fn rename(vm: &Vm, vol: RawVolume, code: u16, label: &[u8; LABEL]) -> Result<(), &'static str> {
+    let (n, nl) = fname(code);
+    let f = open_in(vm, vol, &n[..nl], Mode::ReadWriteAppend)?;
+    let ok = vm.file_seek_from_start(f, 64).is_ok() && vm.write(f, label).is_ok();
+    let ok = vm.close_file(f).is_ok() && ok;
+    if ok { Ok(()) } else { Err("CARD WRITE") }
+}
+
+/// The state's file gone (its sample pack stays: other states may name it).
+pub fn delete(vm: &Vm, vol: RawVolume, code: u16) -> Result<(), &'static str> {
+    let (n, nl) = fname(code);
+    let d = dir(vm, vol, false).ok_or("CARD ERROR")?;
+    let r = vm.delete_entry_in_dir(d, core::str::from_utf8(&n[..nl]).unwrap_or("X"));
     let _ = vm.close_dir(d);
-    out
+    r.map_err(|_| "CARD ERROR")
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -226,7 +300,8 @@ fn open_in(vm: &Vm, vol: RawVolume, name: &[u8], mode: Mode) -> Result<RawFile, 
 
 pub struct Job {
     pub kind: Kind,
-    pub slot: usize,
+    pub code: u16,
+    pub label: [u8; LABEL],
     vol: RawVolume,
     stage: Stage,
     file: Option<RawFile>,
@@ -247,14 +322,14 @@ impl Job {
         (done * 100 / total).min(100) as u32
     }
 
-    pub fn save(vm: &Vm, vol: RawVolume, slot: usize) -> Result<Job, &'static str> {
+    pub fn save(vm: &Vm, vol: RawVolume, code: u16, label: [u8; LABEL]) -> Result<Job, &'static str> {
         let sm = smem();
         let pcrc = if !PACKS || sm.1 == 0 {
             0
         } else {
             !crc_add(!0, unsafe { core::slice::from_raw_parts((NOR_ADDR + sm.0) as *const u8, sm.1 as usize) })
         };
-        let mut j = Job { kind: Kind::Save, slot, vol, stage: Stage::RamOut, file: None, part: 0, off: 0, done: 0, crc: !0, want: 0, sm, pcrc };
+        let mut j = Job { kind: Kind::Save, code, label, vol, stage: Stage::RamOut, file: None, part: 0, off: 0, done: 0, crc: !0, want: 0, sm, pcrc };
         if PACKS && sm.1 > 0 {
             let pn = pack_name(pcrc);
             let have = match open_in(vm, vol, &pn, Mode::ReadOnly) {
@@ -281,8 +356,8 @@ impl Job {
     /// again, the slow part), its header with no CRC yet: a save cut off reads as damaged on a load.
     fn ram_out(&mut self, vm: &Vm) -> Result<(), &'static str> {
         let d = dir(vm, self.vol, true).ok_or("CARD ERROR")?;
-        let n = name(self.slot);
-        let nm = core::str::from_utf8(&n).unwrap();
+        let (n, nl) = fname(self.code);
+        let nm = core::str::from_utf8(&n[..nl]).unwrap();
         let size = HDR as u32 + body_len();
         let f = match vm.open_file_in_dir(d, nm, Mode::ReadWriteAppend) {
             Ok(f) if vm.file_length(f).unwrap_or(0) == size && vm.file_seek_from_start(f, 0).is_ok() => Ok(f),
@@ -294,7 +369,7 @@ impl Job {
         };
         let _ = vm.close_dir(d);
         let f = f.map_err(|_| "CARD ERROR")?;
-        if vm.write(f, &header(0, self.sm, self.pcrc)).is_err() {
+        if vm.write(f, &header(0, self.sm, self.pcrc, &self.label)).is_err() {
             let _ = vm.close_file(f);
             return Err("CARD WRITE");
         }
@@ -306,9 +381,9 @@ impl Job {
         Ok(())
     }
 
-    pub fn load(vm: &Vm, vol: RawVolume, slot: usize) -> Result<Job, &'static str> {
-        let n = name(slot);
-        let f = open_in(vm, vol, &n, Mode::ReadOnly).map_err(|_| "EMPTY")?;
+    pub fn load(vm: &Vm, vol: RawVolume, code: u16) -> Result<Job, &'static str> {
+        let (n, nl) = fname(code);
+        let f = open_in(vm, vol, &n[..nl], Mode::ReadOnly).map_err(|_| "EMPTY")?;
         let mut h = [0u8; HDR];
         let got = read_all(vm, f, &mut h);
         let sm = if got { hdr_smem(&h) } else { None };
@@ -316,7 +391,9 @@ impl Job {
             let _ = vm.close_file(f);
             return Err("OTHER VERSION");
         };
-        Ok(Job { kind: Kind::Check, slot, vol, stage: Stage::RamCheck, file: Some(f), part: 0, off: 0, done: 0, crc: !0,
+        let mut label = [0u8; LABEL];
+        label.copy_from_slice(&h[64..64 + LABEL]);
+        Ok(Job { kind: Kind::Check, code, label, vol, stage: Stage::RamCheck, file: Some(f), part: 0, off: 0, done: 0, crc: !0,
                  want: u32at(&h, 16), sm, pcrc: u32at(&h, 60) })
     }
 
@@ -389,7 +466,7 @@ impl Job {
         match self.stage {
             Stage::RamOut => {
                 // the header again, now with the body's CRC
-                let ok = vm.file_seek_from_start(f, 0).is_ok() && vm.write(f, &header(!self.crc, self.sm, self.pcrc)).is_ok();
+                let ok = vm.file_seek_from_start(f, 0).is_ok() && vm.write(f, &header(!self.crc, self.sm, self.pcrc, &self.label)).is_ok();
                 self.abort(vm);
                 if ok { Res::Done } else { Res::Failed("CARD WRITE") }
             }
@@ -430,8 +507,8 @@ impl Job {
         self.stage = Stage::RamIn;
         self.part = 0;
         self.off = 0;
-        let n = name(self.slot);
-        match open_in(vm, self.vol, &n, Mode::ReadOnly) {
+        let (n, nl) = fname(self.code);
+        match open_in(vm, self.vol, &n[..nl], Mode::ReadOnly) {
             Ok(f) if vm.file_seek_from_start(f, HDR as u32).is_ok() => {
                 self.file = Some(f);
                 Res::Busy

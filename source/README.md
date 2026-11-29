@@ -10,7 +10,8 @@ The Teensy runs FM-1 firmwares natively, compiled from their C source. The FM-1 
 |---|---|
 | `src/` | The runtime (Rust): USB host link to the FM-1, the firmware menu, the SD card, the ROM library (`roms.rs`), save states, the Sample Lab, PSRAM |
 | `build.rs` | The memory layout, and one `Fw` entry per port: how its C source is compiled for the Cortex-M7 |
-| `build.sh` | Builds `teensy-fm1.hex` (Felucca + the menu) and every port for every flash slot: `roms/<STEM>.R1 .R2 .R3` |
+| `build.sh` | Builds `teensy-fm1.hex` (the menu alone) and every port for the one mod slot: `roms/<STEM>.R1` |
+| `ports/menu/` | The menu's screen (slot 0 holds the menu alone; the rest of the flash holds the one mod picked) |
 | `ports/<name>/` | Each firmware's source. The Teensy changes are in `web/emu/felucca_teensy.c`, every one marked `teensy-fm1:`. `SOURCE_COMMIT.txt` names the upstream commit |
 | `fm1-terminal/` | The FM-1 side: `terminal.c` and felucca-bsp. Builds `fm1-teensy-terminal.fwsc`, the package the installer puts on the FM-1 |
 | `docs/LINK_PROTOCOL.md` | The Teensy ↔ FM-1 USB protocol |
@@ -24,7 +25,7 @@ rustup target add thumbv7em-none-eabihf
 ./build.sh
 ```
 
-Out come `teensy-fm1.hex` (flash it with the installer or Teensy Loader) and `roms/`: copy a port's three files to the SD card's `ROMS` folder. Set `TFM1_COPY_TO=/some/folder` to have the results copied there too.
+Out come `teensy-fm1.hex` (flash it with the installer or Teensy Loader) and `roms/`: copy a port's `.R1` file to the SD card's `ROMS` folder. Set `TFM1_COPY_TO=/some/folder` to have the results copied there too.
 
 The FM-1 terminal (`fm1-terminal/build.sh`) needs the JieLi pi32v2 toolchain, JieLi's AC79 SDK and a checkout of [hugelton/Felucca](https://github.com/hugelton/Felucca): see the top of that script.
 

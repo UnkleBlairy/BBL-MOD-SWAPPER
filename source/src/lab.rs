@@ -309,6 +309,19 @@ const REC_DIR: &str = "RECORDED";
 const REC_MAX: u32 = 10 * 60 * 44_100;
 const NAME_CH: &[u8] = b" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_";
 const NAME_N: usize = 8; // the card's short names: 8 letters
+const NAME_MAX: usize = states::LABEL; // a save state's name: 12
+/// SAVE held this long on a save renames it (a shorter press: replace it).
+const SHOLD_MS: u32 = 600;
+/// `snm` naming a new save (else the code of the one renamed; 0: not naming).
+const NEWS: u16 = 0xFFFF;
+type SRow = (u16, [u8; states::LABEL], bool);
+/// The saves on the card, newest first (the SAVES page: row 0 is + NEW SAVE, row i is SL[i - 1]; Lab.sn of them).
+/// In OCRAM, not the Lab: DTCM is full in some ports. Only the main loop touches it.
+#[unsafe(link_section = ".uninit.lab_states")]
+static mut SL: [u16; states::MAX] = [0; states::MAX];
+fn sl() -> &'static mut [u16; states::MAX] {
+    unsafe { &mut *core::ptr::addr_of_mut!(SL) }
+}
 const TRIG_N: u8 = 17; // the sound that starts a take: -54 dB .. -6 dB, 3 dB a step
 #[derive(Clone, Copy, PartialEq)]
 enum Rst {
@@ -547,9 +560,14 @@ pub struct Lab {
     algo_at: u32,        // when ALGORITHM last turned (the slot box holds the slot a while)
     starved: u32,        // audition samples the ring ran dry (J?)
     // save states (the SAVES page, FX + SAVE)
-    st: [states::Slot; states::SLOTS],
+    sn: usize,
+    snext: u16,          // the number the next new save gets
+    wc: [SRow; ROWS],    // the shown rows' saves: code, name, loadable (read from their headers)
     ssel: usize,
-    sarm: bool,          // REC once on a used slot: REC again replaces it
+    sarm: bool,          // SAVE once on a save: SAVE again replaces it
+    sdel: bool,          // REC once on a save: REC again deletes it
+    shold: u32,          // when SAVE went down on a save (0: it isn't down): held SHOLD_MS renames
+    snm: u16,            // naming a save: NEWS, or the code of the one renamed (0: not naming)
     job: Option<states::Job>,
     pub close_now: bool, // a load is done: back to the mod (the main loop closes)
     pub broken: bool,    // a load failed half way: the mod must restart
@@ -575,7 +593,8 @@ pub struct Lab {
     mon: u32,            // the monitor's place in the ring
     rname: [u8; NAME_N], // the take's file name (no extension), as on the card
     rn: usize,
-    nb: [u8; NAME_N],    // the name being edited (spaces: nothing)
+    nb: [u8; NAME_MAX],  // the name being edited (a take's: spaces dropped)
+    nmax: usize,         // how many letters it has: NAME_N (a take) or NAME_MAX (a save)
     ncur: usize,
     cp: Option<(RawFile, RawFile, u32, u32)>, // renaming: from, to, bytes copied, of
 }
@@ -656,9 +675,14 @@ impl Lab {
             blinked: 0,
             algo_at: 0,
             starved: 0,
-            st: [states::Slot::Empty; states::SLOTS],
+            sn: 0,
+            snext: 1,
+            wc: [(0, [0; states::LABEL], false); ROWS],
             ssel: 0,
             sarm: false,
+            sdel: false,
+            shold: 0,
+            snm: 0,
             job: None,
             close_now: false,
             broken: false,
@@ -683,7 +707,8 @@ impl Lab {
             mon: 0,
             rname: [0; NAME_N],
             rn: 0,
-            nb: [b' '; NAME_N],
+            nb: [b' '; NAME_MAX],
+            nmax: NAME_N,
             ncur: 0,
             cp: None,
         }
@@ -727,7 +752,7 @@ impl Lab {
         self.dirty = true;
     }
 
-    /// Open the SAVES page (the mod has just paused): the 16 slots as the card has them.
+    /// Open the SAVES page (the mod has just paused): + NEW SAVE, then the saves on the card, newest first.
     #[inline(never)]
     pub fn open_saves(&mut self, fs: Option<(&Vm, RawVolume)>, ms: u32, held: (u32, u32)) {
         self.now = ms;
@@ -736,6 +761,10 @@ impl Lab {
         self.keys = held.0 & ((1 << 27) - 1);
         self.btn = to_labels(held.1);
         self.sarm = false;
+        self.sdel = false;
+        self.shold = 0;
+        self.snm = 0;
+        self.ssel = 0;
         self.send = Send::No;
         self.job = None;
         self.close_now = false;
@@ -744,52 +773,159 @@ impl Lab {
         self.row = 0;
         self.out_l = [0.0; 128];
         self.out_r = [0.0; 128];
+        self.sn = 0;
         match fs {
-            Some((vm, vol)) => self.st = states::scan(vm, vol),
+            Some((vm, vol)) => self.relist(vm, vol, 0),
             None => self.say(PINK, &[b"NO CARD"]),
         }
         self.dirty = true;
     }
 
-    fn saves_buttons(&mut self, fs: Option<(&Vm, RawVolume)>, down: u32) -> bool {
+    /// The list again from the card's folder (quick: no file opened), `code` selected when it is there.
+    fn relist(&mut self, vm: &Vm, vol: RawVolume, code: u16) {
+        let (n, next) = states::list(vm, vol, sl());
+        self.sn = n;
+        self.snext = next;
+        self.ssel = match sl()[..n].iter().position(|&c| c == code) {
+            Some(i) if code != 0 => i + 1,
+            _ => self.ssel.min(n),
+        };
+        self.wc = [(0, [0; states::LABEL], false); ROWS];
+        self.labels(vm, vol);
+    }
+
+    /// The first row shown.
+    fn stop(&self) -> usize {
+        self.ssel.saturating_sub(ROWS / 2).min((self.sn + 1).saturating_sub(ROWS))
+    }
+
+    /// The names of the rows shown: those not known yet read from their headers (a few files: one scroll, one file).
+    fn labels(&mut self, vm: &Vm, vol: RawVolume) {
+        let top = self.stop();
+        let mut w = [(0u16, [0u8; states::LABEL], false); ROWS];
+        for (r, o) in w.iter_mut().enumerate() {
+            let i = top + r;
+            if i == 0 || i > self.sn {
+                continue;
+            }
+            let c = sl()[i - 1];
+            *o = match self.wc.iter().find(|x| x.0 == c) {
+                Some(x) => *x,
+                None => match states::info(vm, vol, c) {
+                    Some((l, ok)) => (c, l, ok),
+                    None => (c, *b"?           ", false),
+                },
+            };
+        }
+        self.wc = w;
+        self.dirty = true;
+    }
+
+    /// The selected save (row 1 on).
+    fn srow(&self) -> SRow {
+        let c = sl()[self.ssel.saturating_sub(1)];
+        self.wc.iter().find(|x| x.0 == c).copied().unwrap_or((c, *b"?           ", false))
+    }
+
+    /// The name page for a save: NEWS (a new one) or one renamed, `l` to start from.
+    fn name_save(&mut self, code: u16, l: [u8; states::LABEL]) {
+        self.snm = code;
+        self.nb = l;
+        self.nmax = NAME_MAX;
+        self.ncur = 0;
+        self.msg = [0; 40];
+        self.sent = [0x5EED_0000; 240];
+        self.dirty = true;
+    }
+
+    fn start_save(&mut self, vm: &Vm, vol: RawVolume, code: u16, l: [u8; states::LABEL]) {
+        match states::Job::save(vm, vol, code, l) {
+            Ok(j) => {
+                self.job = Some(j);
+                self.gap = 0;
+                self.gap_at = self.now;
+                self.pct = 0;
+                self.msg = [0; 40];
+            }
+            Err(why) => self.say(PINK, &[b"FAILED: ", why.as_bytes()]),
+        }
+        self.dirty = true;
+    }
+
+    fn saves_buttons(&mut self, fs: Option<(&Vm, RawVolume)>, down: u32, labels: u32) -> bool {
         if self.job.is_some() {
             return false; // nothing until it is done
+        }
+        let Some((vm, vol)) = fs else { return down & HOME != 0 };
+        if self.snm != 0 {
+            self.sname_buttons(vm, vol, down);
+            return false;
+        }
+        // SAVE let go before SHOLD_MS on a save: a press (twice: replace it)
+        if self.shold != 0 && labels & SAVE == 0 {
+            self.shold = 0;
+            let (c, l, _) = self.srow();
+            if !self.sarm {
+                self.sarm = true;
+                self.say(PINK, &[b"SAVE AGAIN: REPLACE ", trim(&l)]);
+            } else {
+                self.sarm = false;
+                self.start_save(vm, vol, c, l);
+            }
+        }
+        if down == 0 {
+            return false;
         }
         if down & HOME != 0 {
             return true;
         }
-        let Some((vm, vol)) = fs else { return false };
-        let save = down & (SAVE | REC) != 0; // SAVE (or REC) saves, PLAY loads
-        if down & !(SAVE | REC) != 0 {
+        if down & !SAVE != 0 {
             self.sarm = false;
         }
-        let k = self.ssel;
-        let (nm, nn) = save_name(k);
-        let sl = &nm[..nn];
-        if save {
-            if self.st[k] != states::Slot::Empty && !self.sarm {
-                self.sarm = true;
-                self.say(PINK, &[b"SAVE AGAIN: REPLACE ", sl]);
-                return false;
-            }
-            self.sarm = false;
-            match states::Job::save(vm, vol, k) {
-                Ok(j) => {
-                    self.job = Some(j);
-                    self.gap = 0;
-                    self.gap_at = self.now;
-                    self.pct = 0;
-                    self.msg = [0; 40];
+        if down & !REC != 0 {
+            self.sdel = false;
+        }
+        if self.ssel == 0 {
+            // + NEW SAVE: its name first (PLAY there saves it)
+            if down & (SAVE | PLAY | REC) != 0 {
+                let mut l = *b"JAM 0000    ";
+                let n = self.snext;
+                let k = if n >= 1000 { 4 } else { 3 };
+                for i in 0..k {
+                    l[4 + k - 1 - i] = b'0' + (n / 10u16.pow(i as u32) % 10) as u8;
                 }
-                Err(why) => self.say(PINK, &[b"FAILED: ", why.as_bytes()]),
+                if k == 3 {
+                    l[7] = b' ';
+                }
+                self.name_save(NEWS, l);
+            }
+            return false;
+        }
+        let (c, l, ok) = self.srow();
+        if down & SAVE != 0 {
+            self.shold = self.now.max(1); // (what it does: when it is let go, or held)
+        }
+        if down & REC != 0 {
+            if !self.sdel {
+                self.sdel = true;
+                self.say(PINK, &[b"REC AGAIN: DELETE ", trim(&l)]);
+            } else {
+                self.sdel = false;
+                match states::delete(vm, vol, c) {
+                    Ok(()) => {
+                        self.relist(vm, vol, 0);
+                        self.say(GREEN, &[b"DELETED: ", trim(&l)]);
+                    }
+                    Err(why) => self.say(PINK, &[b"FAILED: ", why.as_bytes()]),
+                }
             }
             self.dirty = true;
         }
         if down & PLAY != 0 {
-            match self.st[k] {
-                states::Slot::Empty => self.say(PINK, &[sl, b" IS EMPTY"]),
-                states::Slot::Old => self.say(PINK, &[sl, b": OLD VERSION"]),
-                states::Slot::Used => match states::Job::load(vm, vol, k) {
+            if !ok {
+                self.say(PINK, &[trim(&l), b": OLD VERSION"]);
+            } else {
+                match states::Job::load(vm, vol, c) {
                     Ok(j) => {
                         self.job = Some(j);
                         self.gap = 0;
@@ -798,11 +934,46 @@ impl Lab {
                         self.msg = [0; 40];
                     }
                     Err(why) => self.say(PINK, &[b"FAILED: ", why.as_bytes()]),
-                },
+                }
             }
             self.dirty = true;
         }
         false
+    }
+
+    /// The name page of a save: PLAY saves (a new one) or renames, HOME goes back to the list.
+    fn sname_buttons(&mut self, vm: &Vm, vol: RawVolume, down: u32) {
+        if down & HOME != 0 {
+            self.snm = 0;
+            self.msg = [0; 40];
+            self.sent = [0x5EED_0000; 240];
+            self.dirty = true;
+            return;
+        }
+        if down & PLAY == 0 {
+            return;
+        }
+        let l = self.nb;
+        if trim(&l).is_empty() {
+            return self.say(PINK, &[b"NAME IS EMPTY"]);
+        }
+        let code = self.snm;
+        self.snm = 0;
+        self.sent = [0x5EED_0000; 240];
+        if code == NEWS {
+            let c = self.snext;
+            return self.start_save(vm, vol, c, l);
+        }
+        match states::rename(vm, vol, code, &l) {
+            Ok(()) => {
+                for w in self.wc.iter_mut().filter(|w| w.0 == code) {
+                    w.1 = l;
+                }
+                self.say(GREEN, &[b"RENAMED: ", trim(&l)]);
+            }
+            Err(why) => self.say(PINK, &[b"FAILED: ", why.as_bytes()]),
+        }
+        self.dirty = true;
     }
 
     fn saves_step(&mut self, vm: &Vm, vol: RawVolume) {
@@ -810,23 +981,21 @@ impl Lab {
         let r = j.step(vm);
         self.pct = j.percent();
         self.dirty = true;
-        let (kind, k) = (j.kind, j.slot);
-        let (nm, nn) = save_name(k);
-        let sl = &nm[..nn];
+        let (kind, c, l) = (j.kind, j.code, j.label);
         match r {
             states::Res::Busy => {}
             states::Res::Done => {
                 self.job = None;
                 if kind == states::Kind::Save {
-                    self.st[k] = states::Slot::Used; // (no scan: 16 files opened, the slow part)
-                    self.say(GREEN, &[b"SAVED: ", sl]);
+                    self.relist(vm, vol, c); // (the folder only, and the rows shown)
+                    self.say(GREEN, &[b"SAVED: ", trim(&l)]);
                 } else {
                     self.close_now = true; // loaded: straight back to the mod, where it was
                 }
             }
             states::Res::Failed(why) => {
                 self.job = None;
-                self.st = states::scan(vm, vol);
+                self.relist(vm, vol, c);
                 self.say(PINK, &[b"FAILED: ", why.as_bytes()]);
             }
             states::Res::Broken => {
@@ -836,43 +1005,47 @@ impl Lab {
         }
     }
 
-    /// The SAVES page: 16 slots, four rows at a time; the bottom says the buttons.
+    /// The SAVES page: + NEW SAVE, then the saves by name, four rows at a time; the bottom says the buttons.
     fn layout_saves(&mut self) {
+        if self.snm != 0 {
+            return self.layout_name();
+        }
         self.rect(0, 0, 240, 42, PINK);
         self.text(8, 6, 2, 4, BG, 0, 240, b"SAVE STATES");
-        let top = self.ssel.saturating_sub(ROWS / 2).min(states::SLOTS - ROWS);
+        let top = self.stop();
         for r in 0..ROWS {
             let i = top + r;
+            if i > self.sn {
+                break;
+            }
             let y = Self::ROW_Y + r as u32 * Self::ROW_P;
             let on = i == self.ssel;
             if on {
                 self.rect(8, y, 218, Self::ROW_P - 4, PINK);
             }
-            // the slot's number on the far left, then what it holds: SAVE or EMPTY (less is more)
-            let used = self.st[i] == states::Slot::Used;
-            let c = if on || used { INK } else { DIM };
-            let mut num = *b"00";
-            let nn = if i + 1 >= 10 {
-                num[0] = b'0' + ((i + 1) / 10) as u8;
-                num[1] = b'0' + ((i + 1) % 10) as u8;
-                2
-            } else {
-                num[0] = b'0' + (i + 1) as u8;
-                1
+            if i == 0 {
+                self.text(Self::NAME_L as i32, y + 5, 2, 4, INK, Self::NAME_L, Self::NAME_R, b"+ NEW SAVE");
+                continue;
+            }
+            let c = sl()[i - 1];
+            let (l, ok) = match self.wc.iter().find(|x| x.0 == c) {
+                Some(x) => (x.1, x.2),
+                None => (*b"...         ", true),
             };
-            self.text(Self::NAME_L as i32, y + 5, 2, 4, c, Self::NAME_L, Self::NAME_R, &num[..nn]);
-            let what: &[u8] = match self.st[i] {
-                states::Slot::Used => b"SAVE",
-                states::Slot::Old => b"OLD",
-                states::Slot::Empty => b"EMPTY",
-            };
-            self.text(Self::NAME_L as i32 + 44, y + 5, 2, 4, c, Self::NAME_L, Self::NAME_R, what);
+            self.text(Self::NAME_L as i32, y + 5, 2, 4, if on || ok { INK } else { DIM }, Self::NAME_L, Self::NAME_R, trim(&l));
+            if !ok {
+                let w = text_w(b"OLD", 2);
+                self.text((Self::NAME_R - w) as i32, y + 5, 2, 4, if on { INK } else { DIM }, Self::NAME_L, Self::NAME_R, b"OLD");
+            }
         }
         // where the list is
-        let (y0, h0) = (Self::ROW_Y, ROWS as u32 * Self::ROW_P - 4);
-        self.rect(230, y0, 4, h0, BOX);
-        let h = h0 * ROWS as u32 / states::SLOTS as u32;
-        self.rect(230, y0 + (h0 - h) * top as u32 / (states::SLOTS - ROWS) as u32, 4, h, PINK);
+        let all = self.sn + 1;
+        if all > ROWS {
+            let (y0, h0) = (Self::ROW_Y, ROWS as u32 * Self::ROW_P - 4);
+            self.rect(230, y0, 4, h0, BOX);
+            let h = (h0 * ROWS as u32 / all as u32).max(6);
+            self.rect(230, y0 + (h0 - h) * top as u32 / (all - ROWS) as u32, 4, h, PINK);
+        }
         let y = 217;
         if let Some(kind) = self.job.as_ref().map(|j| j.kind) {
             self.rect(8, 216, 226 * self.pct / 100, 24, PINK);
@@ -901,7 +1074,7 @@ impl Lab {
                 let rec: &[u8] = b"SAVE\x02";
                 let w = text_w(rec, 2);
                 self.text((232 - w) as i32, y, 2, 3, BG, 0, 240, rec);
-                if self.st[self.ssel] == states::Slot::Used {
+                if self.ssel > 0 && self.srow().2 {
                     let play: &[u8] = if what { b"LOAD\x01" } else { b"PLAY\x01" };
                     let w2 = text_w(play, 2);
                     self.text((232 - w - 10 - w2) as i32, y, 2, 3, BG, 0, 240, play);
@@ -1298,11 +1471,11 @@ impl Lab {
         self.now = ms;
         let down = labels & !self.btn;
         self.btn = labels;
+        if self.page == Page::Saves {
+            return self.saves_buttons(fs, down, labels); // (it needs SAVE let go too)
+        }
         if down == 0 {
             return false;
-        }
-        if self.page == Page::Saves {
-            return self.saves_buttons(fs, down);
         }
         if self.send != Send::No {
             return false; // nothing until the send is done
@@ -1399,13 +1572,24 @@ impl Lab {
             return;
         }
         if self.page == Page::Saves {
-            if self.job.is_none() && matches!(role, SELECT | ALGO | PRESETS) {
-                let s = (self.ssel as i32 + n.signum()).clamp(0, states::SLOTS as i32 - 1) as usize;
+            if self.job.is_some() {
+                return;
+            }
+            if self.snm != 0 {
+                return self.name_knob(role, n);
+            }
+            if matches!(role, SELECT | ALGO | PRESETS) {
+                let s = (self.ssel as i32 + n.signum()).clamp(0, self.sn as i32) as usize;
                 if s != self.ssel {
                     self.ssel = s;
                     self.sarm = false;
+                    self.sdel = false;
+                    self.shold = 0;
                     self.msg = [0; 40];
                     self.dirty = true;
+                    if let Some((vm, vol)) = fs {
+                        self.labels(vm, vol);
+                    }
                 }
             }
             return;
@@ -1902,6 +2086,12 @@ impl Lab {
             }
             if let Some((vm, vol)) = fs {
                 self.saves_step(vm, vol);
+                if self.shold != 0 && ms.wrapping_sub(self.shold) >= SHOLD_MS && self.job.is_none() && self.ssel > 0 {
+                    self.shold = 0; // held: rename it
+                    self.sarm = false;
+                    let (c, l, _) = self.srow();
+                    self.name_save(c, l);
+                }
             }
             self.gap_at = ms;
         } else if let Some((vm, vol)) = fs {
@@ -1932,7 +2122,7 @@ impl Lab {
                 }
             }
         }
-        if self.msg[0] != 0 && self.send == Send::No && !self.arm && !self.sarm && !self.darm && ms.wrapping_sub(self.msg_at) > 4000 {
+        if self.msg[0] != 0 && self.send == Send::No && !self.arm && !self.sarm && !self.sdel && !self.darm && ms.wrapping_sub(self.msg_at) > 4000 {
             self.msg = [0; 40];
             self.dirty = true;
         }
@@ -2568,7 +2758,8 @@ impl Lab {
         }
         // the name page: the default name, PLAY keeps it
         self.page = Page::Name;
-        self.nb = [b' '; NAME_N];
+        self.nb = [b' '; NAME_MAX];
+        self.nmax = NAME_N;
         self.nb[..self.rn].copy_from_slice(&self.rname[..self.rn]);
         self.ncur = 0;
         self.msg = [0; 40];
@@ -2794,7 +2985,7 @@ impl Lab {
             return;
         }
         match role {
-            K1 => self.ncur = (self.ncur as i32 + n.signum()).clamp(0, NAME_N as i32 - 1) as usize,
+            K1 => self.ncur = (self.ncur as i32 + n.signum()).clamp(0, self.nmax as i32 - 1) as usize,
             K2 => {
                 let i = NAME_CH.iter().position(|&c| c == self.nb[self.ncur]).unwrap_or(0) as i32;
                 self.nb[self.ncur] = NAME_CH[(i + n).rem_euclid(NAME_CH.len() as i32) as usize];
@@ -2809,7 +3000,7 @@ impl Lab {
     fn name_now(&self) -> ([u8; 12], usize) {
         let mut nm = [0u8; 12];
         let mut k = 0;
-        for &c in self.nb.iter().filter(|&&c| c != b' ') {
+        for &c in self.nb[..self.nmax].iter().filter(|&&c| c != b' ') {
             nm[k] = c;
             k += 1;
         }
@@ -2938,20 +3129,24 @@ impl Lab {
     /// The name page: the 8 letters big, the one MOVE is on pink; MOVE and LETTER over their knobs.
     fn layout_name(&mut self) {
         self.rect(0, 0, 240, 42, PINK);
-        self.text(8, 6, 2, 4, BG, 0, 240, b"NAME IT");
-        for i in 0..NAME_N {
-            let x = 8 + 28 * i as u32;
+        self.text(8, 6, 2, 4, BG, 0, 240, if self.snm != 0 { b"NAME THE SAVE" } else { b"NAME IT" });
+        // 8 letters: big; a save's 12: smaller, the same row
+        let (x0, p, sx, sy) = if self.nmax > NAME_N { (5u32, 19u32, 3u32, 5u32) } else { (8, 28, 4, 6) };
+        for i in 0..self.nmax {
+            let x = x0 + p * i as u32;
             if i == self.ncur {
-                self.rect(x - 2, 82, 28, 56, PINK);
+                self.rect(x - 2, 82, p, 56, PINK);
             }
             let c = self.nb[i];
             if c == b' ' {
-                self.text(x as i32, 118, 4, 2, if i == self.ncur { INK } else { DIM }, 0, 240, b"_");
+                self.text(x as i32, 118, sx, 2, if i == self.ncur { INK } else { DIM }, 0, 240, b"_");
             } else {
-                self.text(x as i32, 89, 4, 6, INK, 0, 240, &[c]);
+                self.text(x as i32, 89 + (6 - sy) * 3, sx, sy, INK, 0, 240, &[c]);
             }
         }
-        self.text(8, 146, 2, 2, DIM, 0, 240, b"ON THE CARD AS .WAV");
+        if self.snm == 0 {
+            self.text(8, 146, 2, 2, DIM, 0, 240, b"ON THE CARD AS .WAV");
+        }
         self.text(4, 182, 2, 3, INK, 0, 240, b"MOVE");
         self.text(78, 182, 2, 3, INK, 0, 240, b"LETTER");
         if self.cp.is_some() {
@@ -3053,18 +3248,10 @@ impl Lab {
     }
 }
 
-/// "SAVE 1" .. "SAVE 16"
-fn save_name(i: usize) -> ([u8; 7], usize) {
-    let mut t = *b"SAVE   ";
-    let k = i + 1;
-    if k >= 10 {
-        t[5] = b'0' + (k / 10) as u8;
-        t[6] = b'0' + (k % 10) as u8;
-        (t, 7)
-    } else {
-        t[5] = b'0' + k as u8;
-        (t, 6)
-    }
+/// A save's name without the spaces after it.
+fn trim(l: &[u8]) -> &[u8] {
+    let n = l.iter().rposition(|&c| c != b' ' && c != 0).map_or(0, |i| i + 1);
+    &l[..n]
 }
 
 fn copy(out: &mut [u8], s: &[u8]) -> usize {

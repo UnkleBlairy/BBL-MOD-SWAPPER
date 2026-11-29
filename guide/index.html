@@ -162,7 +162,7 @@ footer { margin: 26px 0 0; color: var(--dim); font-size: 13px; text-align: cente
   <ol>
     <li>Press <b>DOWNLOAD</b> on a port, or <b>DOWNLOAD ALL</b>.</li>
     <li>Unzip it and copy its <kbd>ROMS</kbd> folder to the top of the card. The files go in with the ones already there.</li>
-    <li>Each port is three files, <kbd>NAME.R1</kbd> <kbd>NAME.R2</kbd> <kbd>NAME.R3</kbd>. Keep all three.</li>
+    <li>Each port is one file, <kbd>NAME.R1</kbd>.</li>
   </ol>
   <figure>
     <div class="ov">
@@ -213,7 +213,7 @@ footer { margin: 26px 0 0; color: var(--dim); font-size: 13px; text-align: cente
     <tr><td>Back to the menu</td><td>Hold FX + HOME for a second. (Switching the FM-1 off and on works too.)</td></tr>
     <tr><td>Sample Lab: load samples from the card</td><td>FX + GLO in the Jam Box and SLOOP. HOME goes back.</td></tr>
     <tr><td>Sample Lab: record your own</td><td>The Jam Box (or SAMPLE LAB in the menu, which opens it straight on the recorder).</td></tr>
-    <tr><td>Save states: snapshot everything</td><td>FX + SAVE. 16 slots per firmware, on the card.</td></tr>
+    <tr><td>Save states: snapshot everything</td><td>FX + SAVE. As many as you like, each with its own name, on the card. <b>+ NEW SAVE</b> names a new one (the knobs pick the letters, PLAY saves). On a save: PLAY loads it, SAVE twice replaces it, hold SAVE renames it, REC twice deletes it.</td></tr>
   </table></div>
   <p class="note">Every page names its own controls on screen. Saves, samples and states all live on the SD card.</p>
 </section>
@@ -241,7 +241,7 @@ footer { margin: 26px 0 0; color: var(--dim); font-size: 13px; text-align: cente
     <tr><td>FM-1 stays black, no menu</td><td>D+ and D- swapped (swap white and green), a charge-only cable, or a joint. Check the charger is on.</td></tr>
     <tr><td>Flash Teensy finds nothing</td><td>Press the Teensy's white button. Use a data micro-USB cable, no hub.</td></tr>
     <tr><td>Menu shows no firmwares from the card</td><td>Card not FAT32, or the SD folder's contents aren't at the top of the card.</td></tr>
-    <tr><td>One port is missing from the menu</td><td>Its three files (.R1 .R2 .R3) must all be in <kbd>ROMS</kbd>, not in a folder inside it.</td></tr>
+    <tr><td>One port is missing from the menu</td><td>Its file (<kbd>NAME.R1</kbd>) must be in <kbd>ROMS</kbd>, not in a folder inside it. Files from before release 1.3 don't show: download the port again.</td></tr>
   </table></div>
 </section>
 
@@ -257,7 +257,7 @@ footer { margin: 26px 0 0; color: var(--dim); font-size: 13px; text-align: cente
   <ol>
     <li>Pick an FM-1 firmware whose licence allows it (GPL, MIT and the like).</li>
     <li>Copy the <a href="../ports/#port"><b class="pink">AI PORTING PROMPT</b></a> (one button on the ports page) into your AI helper, with the firmware's name and link.</li>
-    <li>It builds the three <kbd>.R1</kbd> <kbd>.R2</kbd> <kbd>.R3</kbd> files. Put them on your card and test them.</li>
+    <li>It builds one <kbd>.R1</kbd> file. Put it on your card and test it.</li>
     <li>Send it with the <a href="../ports/#report">report form</a>: choose <b>New port</b> and attach a zip. It goes on the ports page with your name on it.</li>
   </ol>
 </section>

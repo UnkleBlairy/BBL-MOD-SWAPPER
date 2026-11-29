@@ -29,7 +29,7 @@
 #ifndef FELUCCA_UART
 #if BOARD_SMK37
 #define FELUCCA_UART 0           /* SMK-37 Pro: TRS MIDI OUT (UART1 TX, PC7), no MIDI IN; PH8 is a key-matrix
-                                  * row there and must never become UART RX. TODO: a TX driver */
+                                  * row there and must never become UART RX. The TX driver: hal/smk_uart_tx.h */
 #else
 #define FELUCCA_UART 1           /* TRS MIDI IN on UART1 / PH8 */
 #endif
@@ -76,6 +76,7 @@
 #if BOARD_SMK37
 #include "smk_input.h"           /* SMK-37 Pro: keys, buttons, encoders, LEDs, pads, faders, wheels, battery */
 #include "smk_compat.h"          /* (the FM-1 LED glow and animations: none on the SMK) */
+#include "smk_uart_tx.h"         /* the TRS jack: MIDI OUT (UART1 TX, PC7; Sillage's driver) */
 #else
 #include "fm1_input.h"
 #endif

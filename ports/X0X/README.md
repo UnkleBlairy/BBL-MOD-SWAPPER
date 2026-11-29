@@ -12,4 +12,4 @@
 
 Download [X0X.zip](X0X.zip) (open it, press the download button), unzip it, and copy the `ROMS` folder to the top of your SD card. If the card already has a `ROMS` folder, let the files go into it.
 
-You need all three files: `X0X.R1`, `X0X.R2` and `X0X.R3`. Each one is the same firmware built for one of the Teensy's three flash slots.
+One file: `X0X.R1`, in the card's `ROMS` folder (release 1.3 or later).

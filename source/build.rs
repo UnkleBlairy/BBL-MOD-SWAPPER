@@ -2,7 +2,7 @@
 use imxrt_rt::{Family, FlexRamBanks, Memory, RuntimeBuilder};
 use std::{env, fs, path::PathBuf, process::Command};
 
-/// Which firmware this build is (TFM1_FW): slot 0 holds Felucca and the firmware menu, slot 1 the Jam Box, slot 2 JIANT.
+/// Which firmware this build is (TFM1_FW): slot 0 holds the firmware menu alone, slot 1 the one mod picked (a ROM).
 struct Fw {
     dir: &'static str,
     version: &'static str,
@@ -17,15 +17,29 @@ struct Fw {
     stem: &'static str, // its name on the card: ROMS/<STEM>.R1.., DATA/<STEM>.NOR
     nor: u32,           // its save memory (the FM-1's SPI NOR) in its own slot, below the tag; 0: none (RAM only)
 }
+const MENU: Fw = Fw {
+    dir: "ports/menu", // the menu's screen only (no firmware)
+    version: "2.0",
+    name: "Mod Swapper menu",
+    origin: 0x6000_0000,
+    length: 0x20_0000,
+    includes: &[],
+    text_in_flash: false,
+    itcm_banks: 8,
+    extra: &[],
+    defines: &[],
+    stem: "MENU",
+    nor: 0,
+};
 const FELUCCA: Fw = Fw {
     dir: "ports/felucca",
     version: "v1.8.1",
     name: "Felucca",
-    origin: 0x6000_0000,
+    origin: 0x6020_0000,
     length: 0x20_0000,
     includes: &["build/gen", "firmware/src", "firmware/hal", "firmware/bsp/chip", "firmware/bsp/boards/fm1"],
     text_in_flash: false,
-    itcm_banks: 12,
+    itcm_banks: 11,
     extra: &[],
     defines: &[],
     stem: "FELUCCA",
@@ -49,7 +63,7 @@ const JIANT: Fw = Fw {
     dir: "ports/jiant",
     version: "v0.9.18",
     name: "JIANT FM",
-    origin: 0x6040_0000,
+    origin: 0x6020_0000,
     length: 0x3C_0000,
     includes: &["build/gen", "firmware/src", "firmware/hal"],
     text_in_flash: false, // ~600 KB of code, ITCM is 384 KB: ports/jiant/teensy_flash_funcs.txt stays in flash
@@ -64,7 +78,7 @@ const SLOOP: Fw = Fw {
     dir: "ports/sloop",
     version: "2.8.5",
     name: "SLOOP",
-    origin: 0x6060_0000,
+    origin: 0x6020_0000,
     length: 0x1B_F000,
     includes: &["build/gen", "firmware/src", "firmware/hal"],
     text_in_flash: false,
@@ -79,7 +93,7 @@ const X0X: Fw = Fw {
     dir: "ports/x0x",
     version: "1.2.2",
     name: "X0X",
-    origin: 0x6060_0000,
+    origin: 0x6020_0000,
     length: 0x1B_F000,
     includes: &["build/gen", "firmware/src", "firmware/src/dsp"],
     text_in_flash: false,
@@ -103,19 +117,20 @@ fn main() {
         Ok("jiant") => JIANT,
         Ok("sloop") => SLOOP,
         Ok("x0x") => X0X,
-        Ok("felucca") | Err(_) => FELUCCA,
-        Ok(x) => panic!("TFM1_FW={x}: felucca, jambox, jiant or sloop"),
+        Ok("felucca") => FELUCCA,
+        Ok("menu") | Err(_) => MENU,
+        Ok(x) => panic!("TFM1_FW={x}: menu, felucca, jambox, jiant, sloop or x0x"),
     };
-    // TFM1_SLOT=1..3: build a ROM for that flash slot (roms.rs: slot s at BASE[s], its last 4 KB is the tag)
+    // TFM1_SLOT=1: build a ROM for the mod slot (roms.rs: slot s at BASE[s], its last 4 KB is the tag); 0: the menu
     println!("cargo:rerun-if-env-changed=TFM1_SLOT");
     let mut fw = fw;
-    const BASE: [u32; 4] = [0x6000_0000, 0x6020_0000, 0x6040_0000, 0x6060_0000];
-    const END: [u32; 4] = [0x6020_0000, 0x6040_0000, 0x6060_0000, 0x607C_0000];
+    const BASE: [u32; 2] = [0x6000_0000, 0x6020_0000];
+    const END: [u32; 2] = [0x6020_0000, 0x607C_0000];
     let slot: usize = match env::var("TFM1_SLOT") {
-        Ok(v) => v.parse().expect("TFM1_SLOT: 1, 2 or 3"),
+        Ok(v) => v.parse().expect("TFM1_SLOT: 1"),
         Err(_) => BASE.iter().position(|&b| b == fw.origin).expect("origin"),
     };
-    assert!(slot < 4 && (slot == 0) == (fw.origin == 0x6000_0000), "slot 0 is Felucca's");
+    assert!(slot < 2 && (slot == 0) == (fw.origin == 0x6000_0000), "slot 0 is the menu's");
     fw.origin = BASE[slot];
     fw.length = if slot == 0 { END[0] - BASE[0] } else { END[slot] - 0x1000 - BASE[slot] };
     // the save memory: the top of the slot under the tag (the image must end below it). Slot 0 keeps it in RAM.
@@ -209,6 +224,7 @@ fn main() {
     // the firmware's browser build (Felucca: hugelton/Felucca, ports/felucca/SOURCE_COMMIT.txt; the Jam Box: ports/jambox)
     let mut cc = cc::Build::new();
     cc.file(format!("{}/web/emu/felucca_teensy.c", fw.dir))
+        .file("src/midi_weak.c") // MIDI hooks for a port without its own
         .define("FELUCCA_VERSION", format!("\"{}\"", fw.version).as_str());
     if nor_addr != 0 {
         cc.define("TEENSY_NOR_ADDR", format!("{nor_addr:#x}u").as_str());
