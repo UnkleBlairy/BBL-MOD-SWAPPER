@@ -1,0 +1,618 @@
+{
+"ports": {
+"JAMBOX": {
+"name": "BBL Jam Box",
+"version": "1.0.1",
+"crc": "2673692c"
+},
+"AISLING": {
+"name": "Aisling",
+"version": "1.6.1",
+"crc": "82d62085"
+},
+"AMB1": {
+"name": "AMB-1",
+"version": "1.3.2",
+"crc": "6297a809"
+},
+"AMBPOND": {
+"name": "amb-pond",
+"version": "0.1.2",
+"crc": "afe044d9"
+},
+"ARAMINTA": {
+"name": "Araminta",
+"version": "4.8",
+"crc": "91adce6c"
+},
+"ARCTIC": {
+"name": "Arctic Scream",
+"version": "2.1.6",
+"crc": "e711420b"
+},
+"ARCTURUS": {
+"name": "Arcturus S6",
+"version": "1.7",
+"crc": "1e983e19"
+},
+"ARPWAV09": {
+"name": "ARP WAV 09",
+"version": "1.0.7",
+"crc": "abad1d0a"
+},
+"ARTIHIVE": {
+"name": "ARTIHIVE",
+"version": "2.0.6",
+"crc": "49ab176b"
+},
+"B3ORGAN": {
+"name": "B3 ORGAN",
+"version": "0.6.1",
+"crc": "f782f17d"
+},
+"BIT1": {
+"name": "BIT-1",
+"version": "0.1",
+"crc": "d790ae23"
+},
+"BLUESBOX": {
+"name": "Blues Box",
+"version": "2.2.3",
+"crc": "c8683566"
+},
+"BYTEMANI": {
+"name": "Bytemania",
+"version": "1.3.3",
+"crc": "803c14a5"
+},
+"CARAVEL": {
+"name": "Caravel",
+"version": "1.2.0",
+"crc": "44871022"
+},
+"CASTLETU": {
+"name": "Castletunia",
+"version": "1.4.1",
+"crc": "8f17ba7d"
+},
+"CHIPBOX": {
+"name": "Chipbox",
+"version": "1.7.0-signatureshowcase",
+"crc": "08f2db91"
+},
+"CHORALRT": {
+"name": "ChoralRoot",
+"version": "0.46",
+"crc": "3c908bde"
+},
+"CLIPPER": {
+"name": "CLIPPER",
+"version": "1.3.1",
+"crc": "83f9b41e"
+},
+"CONDUCTO": {
+"name": "CONDUCTOR",
+"version": "1.0",
+"crc": "d07b9d6a"
+},
+"CORALFLW": {
+"name": "CoralFlower",
+"version": "0.7.1",
+"crc": "be77b62f"
+},
+"CS1": {
+"name": "CS-1",
+"version": "2026.10",
+"crc": "ec8b5c94"
+},
+"CTY1": {
+"name": "CTY-1",
+"version": "0.1",
+"crc": "aee00f7e"
+},
+"CULTBOX": {
+"name": "CULTBOX",
+"version": "1.2",
+"crc": "c6e61d52"
+},
+"DARK1": {
+"name": "Dark-1",
+"version": "1.0.7",
+"crc": "ccc2ec05"
+},
+"DELRIO": {
+"name": "Del Rio",
+"version": "1.0.1",
+"crc": "64909152"
+},
+"DEMAKE": {
+"name": "Demake",
+"version": "0.4.25",
+"crc": "86d35f61"
+},
+"DRIFT": {
+"name": "DRIFT",
+"version": "0.9.6",
+"crc": "1c10fc46"
+},
+"DRUMLAB": {
+"name": "Drumlab",
+"version": "1.0.0-graduationday",
+"crc": "1dc6b1a3"
+},
+"DUB1": {
+"name": "Dub-1",
+"version": "1.5.0",
+"crc": "b9994820"
+},
+"DUELL": {
+"name": "Duell",
+"version": "1.3.7",
+"crc": "23b94373"
+},
+"DUNGEONT": {
+"name": "Dungeon Tracker",
+"version": "1.5",
+"crc": "fdd0bf0c"
+},
+"ECO1": {
+"name": "ECO-1",
+"version": "0.1",
+"crc": "3a5e0e9d"
+},
+"ELIXIR": {
+"name": "Elixir",
+"version": "1.5.4",
+"crc": "b0aadab0"
+},
+"ESTAMPIE": {
+"name": "ESTAMPIE",
+"version": "0.4.0",
+"crc": "f3224bdd"
+},
+"FARTM": {
+"name": "Fart Machine",
+"version": "1.1.0",
+"crc": "5f7f2032"
+},
+"FELUCCA": {
+"name": "Felucca",
+"version": "1.8.1",
+"crc": "085247a5"
+},
+"RAINBOW": {
+"name": "Felucca Rainbow",
+"version": "1.1.5",
+"crc": "537e3d55"
+},
+"FIMBA": {
+"name": "Fimba",
+"version": "0.7.0",
+"crc": "dd6f791c"
+},
+"FLAT20": {
+"name": "FLAT-20",
+"version": "0.3.2",
+"crc": "10bcfc70"
+},
+"FLOYD": {
+"name": "FLOYD",
+"version": "2.4",
+"crc": "24af18bd"
+},
+"FM106": {
+"name": "FM-106",
+"version": "1.02",
+"crc": "fe12d5f9"
+},
+"QUEST": {
+"name": "FM1 Quest",
+"version": "43",
+"crc": "e587f059"
+},
+"FM1800": {
+"name": "FM1-800",
+"version": "0.12.5",
+"crc": "639894ad"
+},
+"FMAV1": {
+"name": "FMav-1",
+"version": "0.6.4",
+"crc": "fc7b4b69"
+},
+"FMEL1": {
+"name": "FMEL-1",
+"version": "1.3",
+"crc": "4fba0f67"
+},
+"FMINI": {
+"name": "FMini-1",
+"version": "2.6.0",
+"crc": "72f0f7fa"
+},
+"FOMNI": {
+"name": "FoMni",
+"version": "0.5",
+"crc": "2fae7eee"
+},
+"FRASIL": {
+"name": "FRASIL",
+"version": "3.4.1",
+"crc": "4efebebc"
+},
+"FRODHES": {
+"name": "Frodhes",
+"version": "0.9.14",
+"crc": "5a029f45"
+},
+"FUMI": {
+"name": "FuMi-1",
+"version": "1.1.1",
+"crc": "82387db7"
+},
+"GAMMAWAV": {
+"name": "GammaWave",
+"version": "1.2.1",
+"crc": "2affa058"
+},
+"GHOUL": {
+"name": "Ghoulbox",
+"version": "2.4",
+"crc": "5991c761"
+},
+"GOLANA": {
+"name": "Golana",
+"version": "1.3",
+"crc": "c62b2ca7"
+},
+"GOLANADZ": {
+"name": "Golana DZ Edition",
+"version": "0.1.0-beta",
+"crc": "33353480"
+},
+"GRIMM": {
+"name": "GR!MM",
+"version": "2.0",
+"crc": "cc690765"
+},
+"GRAV1": {
+"name": "GRAV-1",
+"version": "0.1",
+"crc": "3d3431b5"
+},
+"GURU600": {
+"name": "Guru-600",
+"version": "1.4.0",
+"crc": "6ae9b481"
+},
+"HADAL1": {
+"name": "HADAL-1",
+"version": "1.0.1",
+"crc": "328341ab"
+},
+"HERA": {
+"name": "HERA",
+"version": "1.1",
+"crc": "9186ff09"
+},
+"HORTATOR": {
+"name": "Hortator",
+"version": "1.0.1",
+"crc": "b765d3da"
+},
+"HYP1": {
+"name": "HYP-1",
+"version": "1.5.70",
+"crc": "7ae7a4d2"
+},
+"JAMTRACK": {
+"name": "JAMTRACK",
+"version": "0.2.3",
+"crc": "f21a1e40"
+},
+"JIANT": {
+"name": "JIANT FM",
+"version": "10.8.42",
+"crc": "16775577"
+},
+"JUICY": {
+"name": "Juicy",
+"version": "0.1",
+"crc": "9675ec9b"
+},
+"KWASUB": {
+"name": "K-WASUB",
+"version": "1.2.7b",
+"crc": "7db96704"
+},
+"KARMA": {
+"name": "KARMA",
+"version": "3.1.6",
+"crc": "5cef54dc"
+},
+"KAWA": {
+"name": "KAWA",
+"version": "0.9",
+"crc": "fd1d8ee0"
+},
+"KURZHAAR": {
+"name": "Kurzhaar, der Basshund",
+"version": "1.1",
+"crc": "abd14833"
+},
+"LOF1": {
+"name": "LOF-1",
+"version": "0.1",
+"crc": "bce264d9"
+},
+"MAKOHAI": {
+"name": "Makohai",
+"version": "1.4",
+"crc": "d1c5ed8c"
+},
+"MAKU": {
+"name": "MAKU",
+"version": "1.0",
+"crc": "4d31dc97"
+},
+"MANTA": {
+"name": "Manta",
+"version": "1.1",
+"crc": "8244b866"
+},
+"MELODEE": {
+"name": "Melodee",
+"version": "1.6.1",
+"crc": "6115507f"
+},
+"MIN1": {
+"name": "Min-1",
+"version": "0.2.1",
+"crc": "336a7e3f"
+},
+"MINIJU08": {
+"name": "Mini-Ju08",
+"version": "08-1.00",
+"crc": "344b7b79"
+},
+"MINITONE": {
+"name": "Mini-Tone",
+"version": "1.0.5",
+"crc": "c0a652d8"
+},
+"MNM1": {
+"name": "MNM1",
+"version": "1.0.1",
+"crc": "afeb4fca"
+},
+"MONK1": {
+"name": "MONK-1",
+"version": "0.10",
+"crc": "65332bab"
+},
+"MONO2K": {
+"name": "MONO2K",
+"version": "1.13",
+"crc": "1b9bf7e5"
+},
+"MORPHEUS": {
+"name": "Morpheus",
+"version": "1.0.0",
+"crc": "166f7552"
+},
+"MUTABLE": {
+"name": "Mutable Dreams",
+"version": "1.0",
+"crc": "ec95ccf5"
+},
+"NACHT": {
+"name": "Nachtfahrt",
+"version": "1.0.2",
+"crc": "104dfbb4"
+},
+"NANOFREA": {
+"name": "Nano Freak",
+"version": "3.0.1",
+"crc": "6392dde7"
+},
+"NAUCLERS": {
+"name": "Nauclerus",
+"version": "1.1.0",
+"crc": "aa1a4c1b"
+},
+"NIAGARA": {
+"name": "Niagara",
+"version": "0.3.1",
+"crc": "cc4fe7de"
+},
+"NOIZDEMN": {
+"name": "NOIZ DEMONS",
+"version": "666",
+"crc": "7dbf9fb2"
+},
+"OBERVAVE": {
+"name": "OberVave",
+"version": "3.5.4",
+"crc": "90d980ac"
+},
+"ORBIT": {
+"name": "ORBIT",
+"version": "1.0.1B",
+"crc": "913e7e14"
+},
+"PVOX": {
+"name": "P-Vox",
+"version": "1.0-7869",
+"crc": "da64cd31"
+},
+"PENUMBRA": {
+"name": "Penumbra",
+"version": "1.12",
+"crc": "9326a411"
+},
+"PERF1": {
+"name": "PERF-1",
+"version": "0.17.0",
+"crc": "2775463f"
+},
+"PURPLEMK": {
+"name": "PurpleMonkey",
+"version": "0.12",
+"crc": "db2c0ee9"
+},
+"QUANTUMG": {
+"name": "Quantum GammaWave",
+"version": "2.3.16",
+"crc": "c057e43a"
+},
+"RAVEL": {
+"name": "Ravel",
+"version": "1.46.0",
+"crc": "174d560d"
+},
+"S1VAVE": {
+"name": "S1Vave",
+"version": "2.0.1",
+"crc": "e5abfc53"
+},
+"SAMSARA": {
+"name": "SAMSARA",
+"version": "1.0.0",
+"crc": "024a041a"
+},
+"SARDINE": {
+"name": "Sardine",
+"version": "1.0.6",
+"crc": "3535fee4"
+},
+"SATIE": {
+"name": "Satie-1",
+"version": "0.1.3",
+"crc": "f16dad91"
+},
+"SCINTILL": {
+"name": "Scintilla",
+"version": "0.3.2",
+"crc": "4602b6b4"
+},
+"SHINEON": {
+"name": "Shine On",
+"version": "3.5",
+"crc": "9c0f7f7f"
+},
+"SID1": {
+"name": "SID-1",
+"version": "1.0.1",
+"crc": "81c0a6cc"
+},
+"SILLAGE": {
+"name": "Sillage",
+"version": "2.2.2",
+"crc": "d6e357ce"
+},
+"SKIFF": {
+"name": "Skiff",
+"version": "2.7.1",
+"crc": "3981be98"
+},
+"ATLATL": {
+"name": "Skiff Atlatl",
+"version": "1.2.5",
+"crc": "b635dce5"
+},
+"SLOOP": {
+"name": "SLOOP",
+"version": "2.8.5",
+"crc": "72dd7a86"
+},
+"SLOOPBNK": {
+"name": "SLOOP BANKS",
+"version": "2.5-b28-test",
+"crc": "ab58a772"
+},
+"SLOOPDUB": {
+"name": "SLOOP DUB",
+"version": "1.8",
+"crc": "02253036"
+},
+"SLOOPDX": {
+"name": "SLOOP DX",
+"version": "4.0.1",
+"crc": "676aab5b"
+},
+"SMILEY": {
+"name": "Smileyface",
+"version": "1.3.0-tutorialtime",
+"crc": "fcd1fb14"
+},
+"SPAMPY": {
+"name": "SPAMPY",
+"version": "1.2-r080",
+"crc": "d08daf42"
+},
+"SPLITMIL": {
+"name": "SPLITMILK",
+"version": "1.0",
+"crc": "15ccb01e"
+},
+"TONITOR": {
+"name": "TONITOR",
+"version": "2026.11.10",
+"crc": "daff87b8"
+},
+"TRAPSTAT": {
+"name": "TRAPSTATION OS",
+"version": "1.1.0.2",
+"crc": "94c3c1f4"
+},
+"TRIBE": {
+"name": "TRIBE",
+"version": "0.3",
+"crc": "7484fae0"
+},
+"UNHOLY": {
+"name": "Unholy Union",
+"version": "0.2.3",
+"crc": "3d65d8ca"
+},
+"VALLE": {
+"name": "Vall\u00e9e",
+"version": "0.9.1-alpha",
+"crc": "7dd5917d"
+},
+"VIBER": {
+"name": "Viber",
+"version": "1.2",
+"crc": "c21e3d25"
+},
+"WAVELOOP": {
+"name": "WaveLoop",
+"version": "1.0.5",
+"crc": "2a80b9da"
+},
+"X0X": {
+"name": "X0X",
+"version": "1.3",
+"crc": "c5ce1752"
+},
+"X0XRMX": {
+"name": "X0X RMX",
+"version": "1.1.0",
+"crc": "0c5c79ca"
+},
+"ZEN": {
+"name": "ZEN-1",
+"version": "1.2",
+"crc": "335f5e24"
+},
+"ZP12": {
+"name": "ZP-12",
+"version": "2.5",
+"crc": "17f0e9f5"
+}
+},
+"retired": {
+"X0X13": "X0X",
+"JIANT10": "JIANT"
+}
+}

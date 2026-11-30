@@ -83,6 +83,10 @@ a.src { font-size: 13px; color: #555; }
 #list td:last-child { white-space: nowrap; }
 #list .ver { color: #777; font-size: 13px; }
 #find { margin-bottom: 10px; width: calc(100% - 32px); }
+#up-list label { display: flex; gap: 10px; align-items: baseline; font-size: 15px; padding: 4px 0; border-bottom: 1px solid #ddd; }
+#up-list input { width: auto; }
+#up-list .ver { color: #555; }
+#up-msg { margin: 10px 0; }
 pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-monospace, monospace; white-space: pre-wrap;
   max-height: 320px; overflow: auto; margin-bottom: 10px; }
 </style>
@@ -95,7 +99,7 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
 </header>
 
 <nav class="toc">
-  <a href="#list">PORTS (122)</a><a href="#card">ONTO THE CARD</a><a href="#report">REPORT</a><a href="#port">PORT YOUR OWN</a><a href="../guide/">BUILD GUIDE</a>
+  <a href="#list">PORTS (122)</a><a href="#update">UPDATE MY CARD</a><a href="#card">ONTO THE CARD</a><a href="#report">REPORT</a><a href="#port">PORT YOUR OWN</a><a href="../guide/">BUILD GUIDE</a>
 </nav>
 
 <div class="sent" id="sent" role="status">Thanks! Your report is on its way to Blairy.</div>
@@ -478,6 +482,20 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
   <span class="chip ok">MIDI</span> = the Teensy's USB works as a MIDI port, in and out (plug it into a computer). The FM-1's own MIDI jack works as MIDI in too, with Mod Swapper 1.2 (<a href="../webapp/installer/">installer</a>).</p>
 </section>
 
+<section class="pop" id="update">
+  <h2>Update my card</h2>
+  <p>Already have ports on your SD card? This checks every one against this page and updates the ones that have a newer version. You see the list first and choose.</p>
+  <ol>
+    <li>Put the Mod Swapper's SD card in your computer.</li>
+    <li>Press <b>CHECK MY CARD</b> and pick the SD card (or its <kbd>ROMS</kbd> folder). Let the page change files when it asks.</li>
+  </ol>
+  <p><button class="btn big" type="button" id="scan">CHECK MY CARD</button></p>
+  <p id="up-msg" class="note" role="status"></p>
+  <div id="up-list"></div>
+  <p><button class="btn big" type="button" id="up-go" hidden>UPDATE</button></p>
+  <p class="note">Works in Chrome or Edge on a computer. Other browsers: use <b>DOWNLOAD ALL</b> above and copy its <kbd>ROMS</kbd> folder over yours (your saves are kept: they live in the card's <kbd>DATA</kbd> folder).</p>
+</section>
+
 <section class="pop" id="card">
   <h2>Onto the SD card</h2>
   <ol>
@@ -762,6 +780,83 @@ document.getElementById('all').addEventListener('click', async (e) => {
   }
   b.disabled = false;
 });
+// UPDATE MY CARD: read the header of every .R1 on the card (stem at 72, version at 56, image crc at 16), compare with
+// latest.json, list what's newer, write the chosen ones back (each file swapped in only once fully written)
+(() => {
+  const msg = document.getElementById('up-msg'), list = document.getElementById('up-list'), go = document.getElementById('up-go');
+  const scan = document.getElementById('scan');
+  let roms = null, todo = [];
+  const str = (b, o, n) => new TextDecoder().decode(b.slice(o, o + n)).replace(/\0.*$/s, '');
+  if (!window.showDirectoryPicker) {
+    scan.disabled = true;
+    msg.textContent = 'This browser can\'t update a card. Open this page in Chrome or Edge on a computer, or use DOWNLOAD ALL.';
+    return;
+  }
+  scan.addEventListener('click', async () => {
+    list.innerHTML = ''; go.hidden = true; todo = [];
+    let dir;
+    try { dir = await showDirectoryPicker({mode: 'readwrite', id: 'bbl-card'}); } catch (_) { return; }
+    try {
+      roms = dir.name.toUpperCase() === 'ROMS' ? dir : await dir.getDirectoryHandle('ROMS');
+    } catch (_) {
+      msg.textContent = 'No ROMS folder there. Pick the SD card itself (or its ROMS folder).'; return;
+    }
+    msg.textContent = 'Checking...';
+    const latest = await (await fetch('latest.json', {cache: 'no-store'})).json();
+    let seen = 0, same = 0, other = 0;
+    for await (const [fname, h] of roms.entries()) {
+      if (h.kind !== 'file' || !/\.R1$/i.test(fname)) continue;
+      seen++;
+      const stem = fname.replace(/\.R1$/i, '').toUpperCase();
+      const head = new Uint8Array(await (await h.getFile()).slice(0, 96).arrayBuffer());
+      const ok = str(head, 0, 8) === 'FM1ROM02';
+      const ver = ok ? str(head, 56, 16) : 'old';
+      const crc = ok ? new DataView(head.buffer).getUint32(16, true).toString(16).padStart(8, '0') : '';
+      if (latest.retired[stem]) { todo.push({fname, stem, del: true, note: 'old copy: ' + latest.retired[stem] + '.R1 replaces it'}); continue; }
+      const L = latest.ports[stem];
+      if (!L) { other++; continue; }
+      if (L.crc === crc) { same++; continue; }
+      todo.push({fname, stem, note: ver + ' → ' + L.version + (ver === L.version ? ' (rebuilt)' : ''), name: L.name});
+    }
+    if (!seen) { msg.textContent = 'No ports in that ROMS folder.'; return; }
+    if (!todo.length) { msg.textContent = 'All ' + same + ' ports are up to date.' + (other ? ' (' + other + ' not from this page left alone.)' : ''); return; }
+    msg.textContent = todo.length + ' to update, ' + same + ' up to date' + (other ? ', ' + other + ' not from this page (left alone)' : '') + '. Untick any you want to keep as they are:';
+    todo.forEach((t, i) => {
+      const l = document.createElement('label');
+      l.innerHTML = '<input type="checkbox" checked data-i="' + i + '"> <span></span> <span class="ver"></span>';
+      l.children[1].textContent = t.del ? 'Remove ' + t.fname : (t.name || t.stem);
+      l.children[2].textContent = t.note;
+      list.appendChild(l);
+    });
+    go.hidden = false; go.textContent = 'UPDATE ' + todo.length;
+  });
+  list.addEventListener('change', () => {
+    const n = list.querySelectorAll('input:checked').length;
+    go.textContent = 'UPDATE ' + n; go.disabled = !n;
+  });
+  go.addEventListener('click', async () => {
+    const pick = [...list.querySelectorAll('input:checked')].map(c => todo[+c.dataset.i]);
+    go.disabled = scan.disabled = true;
+    let done = 0, bad = [];
+    for (const t of pick) {
+      msg.textContent = 'Updating ' + (done + 1) + ' of ' + pick.length + ': ' + t.fname + '...';
+      try {
+        if (t.del) await roms.removeEntry(t.fname);
+        else {
+          const r = await fetch(t.stem + '/' + t.stem + '.zip', {cache: 'no-store'});
+          if (!r.ok) throw 0;
+          const z = await JSZip.loadAsync(await r.arrayBuffer());
+          const data = await z.file('ROMS/' + t.stem + '.R1').async('uint8array');
+          const w = await (await roms.getFileHandle(t.fname, {create: true})).createWritable();
+          await w.write(data); await w.close();
+        }
+        done++;
+      } catch (_) { bad.push(t.fname); }
+    }
+    list.innerHTML = ''; go.hidden = true; go.disabled = scan.disabled = false;
+    msg.textContent = 'Done: ' + done + ' updated.' + (bad.length ? ' Could not update: ' + bad.join(', ') + ' (try CHECK MY CARD again).' : ' Eject the card, put it back in the Teensy.');
+  });
+})();
 document.getElementById('report-form').action = 'https://formsubmit.co/' + atob('YmxhaXJlbHlvbnNAZ21haWwuY29t');
 document.getElementById('find').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase();
