@@ -33,6 +33,12 @@ How a port works:
   - teensy_midi_link(on): 1 while a computer has the USB MIDI port (Felucca forks: usb.config = on).
   - teensy_midi_out(out, cap): hand over the firmware's MIDI out as USB-MIDI packets (Felucca forks: drain midi_out_q).
   Without them the port still builds (empty defaults), but it has no MIDI.
+- USB multitrack (every port with tracks: a groovebox, a drum machine, a multi-part synth): each track, the delay and
+  the reverb on their own over USB next to the master, for the BBL Mod Swapper plugin in a DAW. Read
+  source/docs/MULTITRACK.md and copy source/ports/x0x: the glue includes source/ports/common/teensy_stems.h (its
+  track names, up to 6), and the port's mixer calls teensy_stem_begin once a block and teensy_stem_mix after each
+  track joins the mix (slots 0-5), after the reverb (7) and the delay (6). A single synth with no tracks: skip it
+  (plain stereo over USB already works).
 - Add the firmware to source/build.rs (a `Fw` entry: dir, version, name, includes, extra C files, defines, stem,
   nor) and to the ROMS list in source/build.sh. The stem is its file name on the card: 8 capital letters at most.
 - Memory is tight: about 384 KB ITCM (code), 128 KB DTCM (data and stack), 512 KB OCRAM. If the code is too big for
@@ -46,6 +52,8 @@ What I want from you:
 4. Tell me which files to copy to my SD card's ROMS folder, and what to test, MIDI included: with the Teensy plugged
    into a computer it shows up as the MIDI device "BBL Mod Swapper (<name>)"; send it notes and clock, play the FM-1's
    keys and check MIDI comes back; and MIDI into the FM-1's TRS jack.
+   With multitrack: the serial command N lists the track names, and a recording of the 18 USB channels has every
+   track on its own pair, nothing clipping, lined up with the master (source/docs/MULTITRACK.md, step 3).
 5. Write a short list of everything you changed, for my port post.
 
 Ask me before you change anything outside ports/<name>/, build.rs and build.sh.
