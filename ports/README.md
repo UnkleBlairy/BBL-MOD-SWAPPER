@@ -9,11 +9,11 @@ FM-1 firmwares ported to the BBL Mod Swapper. Each one goes on your SD card and 
 | Port | Version | Original by | Status | Download |
 |---|---|---|---|---|
 | [BBL Jam Box](JAMBOX/) | 0.9 | Blairy (blairysbeatlab) | UNCONFIRMED | [JAMBOX.zip](JAMBOX/JAMBOX.zip) |
-| [JIANT FM](JIANT/) | 0.9.18 | juanjiant-bit | UNCONFIRMED | [JIANT.zip](JIANT/JIANT.zip) |
+| [JIANT FM](JIANT/) | 10.8.42 | juanjiant-bit | UNCONFIRMED | [JIANT.zip](JIANT/JIANT.zip) |
 | [SLOOP](SLOOP/) | 2.8.5 | isod89 | UNCONFIRMED | [SLOOP.zip](SLOOP/SLOOP.zip) |
-| [X0X](X0X/) | 1.2.2 | Charles Vestal | UNCONFIRMED | [X0X.zip](X0X/X0X.zip) |
+| [X0X](X0X/) | 1.3 | Charles Vestal | UNCONFIRMED | [X0X.zip](X0X/X0X.zip) |
 
-Plus **113 more ports, untested on hardware yet**: search and download them on the ports page: https://unkleblairy.github.io/BBL-MOD-SWAPPER/ports/#list
+Plus **111 more ports, untested on hardware yet**: search and download them on the ports page: https://unkleblairy.github.io/BBL-MOD-SWAPPER/ports/#list
 
 A port stays **UNCONFIRMED** until someone other than its porter tests it. Tried one? [Report it](https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/issues/new?template=test-report.yml).
 
@@ -25,6 +25,8 @@ A port stays **UNCONFIRMED** until someone other than its porter tests it. Tried
 4. Card back in the Teensy, switch the FM-1 on, pick the port in the menu.
 
 Each port is one file: `NAME.R1`. The menu shows every port on the card (up to 160), BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.
+
+One entry per firmware: each port is kept up to date with its newest version. Got `X0X13.R1` or `JIANT10.R1` from before? Delete them: `X0X.R1` and `JIANT.R1` are now the newest versions.
 
 To remove a port, delete its file from `ROMS`. Its saves are in `DATA` on the card: delete those too if you don't want them.
 

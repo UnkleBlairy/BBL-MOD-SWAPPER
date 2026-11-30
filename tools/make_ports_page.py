@@ -13,11 +13,11 @@ PORTS = [
      "Live-jamming groovebox: 6 tracks, p-locks, trig conditions, the Sample Lab.", "UNCONFIRMED"),
     ("FELUCCA", "Felucca", "1.8.1", "Hügelton Instruments", "https://github.com/hugelton/Felucca",
      "Four-track synth groovebox: FM, analog, wavetable and drum engines, a step sequencer and songs.", "UNCONFIRMED"),
-    ("JIANT", "JIANT FM", "0.9.18", "juanjiant-bit", "https://github.com/juanjiant-bit/JIANT",
+    ("JIANT", "JIANT FM", "10.8.42", "juanjiant-bit", "https://github.com/juanjiant-bit/JIANT",
      "Six tracks, eleven synth engines, a 64-step sequencer, songs and a generator.", "UNCONFIRMED"),
     ("SLOOP", "SLOOP", "2.8.5", "isod89", "https://github.com/isod89/sloop-fm1",
      "Four-track groovebox: three synths and a drum machine, 37 kits, your own samples through the Sample Lab (FX + GLO).", "UNCONFIRMED"),
-    ("X0X", "X0X", "1.2.2", "Charles Vestal", "https://github.com/charlesvestal/fm1-x0x",
+    ("X0X", "X0X", "1.3", "Charles Vestal", "https://github.com/charlesvestal/fm1-x0x",
      "A 909, an 808, two 303s with an acid generator and a breakbeat player, all at once.", "UNCONFIRMED"),
 ]
 
@@ -121,6 +121,7 @@ body = f"""{css}</style>
     <li>Card back in the Teensy, switch the FM-1 on, pick the port in the menu.</li>
   </ol>
   <p class="note">Each port is one file, <kbd>NAME.R1</kbd>. To remove a port, delete it from <kbd>ROMS</kbd>. The menu shows up to 160 ports, BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.</p>
+  <p class="note">One entry per firmware, kept up to date with its newest version. Got <kbd>X0X13.R1</kbd> or <kbd>JIANT10.R1</kbd> from before? Delete them: <kbd>X0X.R1</kbd> and <kbd>JIANT.R1</kbd> are the newest versions now.</p>
 </section>
 
 <section class="pop" id="report">
