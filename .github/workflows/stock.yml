@@ -1,0 +1,23 @@
+# Shop stock counter: every 5 minutes, count paid Stripe orders for the current run, keep the run to its cap
+# (switches the payment links off when it is full) and update shop/stock.json for "x of 30 left".
+# Needs the repo secret STRIPE_KEY (a restricted key: Payment Links write, Checkout Sessions read).
+name: shop stock
+on:
+  schedule: [{cron: "*/5 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: stock, cancel-in-progress: false}
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: count
+        env: {STRIPE_KEY: "${{ secrets.STRIPE_KEY }}"}
+        run: python3 .github/stock.py live --cap "$(python3 -c 'import json;print(json.load(open("shop/shop.json")).get("cap",30))')" --run "$(python3 -c 'import json;print(json.load(open("shop/shop.json")).get("run","1"))')" --out shop/stock.json
+      - name: save
+        run: |
+          git diff --quiet shop/stock.json && exit 0
+          git config user.name "BBL stock counter"; git config user.email "actions@users.noreply.github.com"
+          git commit -qm "Shop stock: $(python3 -c 'import json;s=json.load(open("shop/stock.json"));print(s["left"],"of",s["cap"],"left")')" shop/stock.json
+          git push -q
