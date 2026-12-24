@@ -99,24 +99,36 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
 </header>
 
 <nav class="toc">
-  <a href="#list">PORTS (122)</a><a href="#update">UPDATE MY CARD</a><a href="#card">ONTO THE CARD</a><a href="#report">REPORT</a><a href="#port">PORT YOUR OWN</a><a href="../guide/">BUILD GUIDE</a>
+  <a href="#list">PORTS (182)</a><a href="#update">UPDATE MY CARD</a><a href="#card">ONTO THE CARD</a><a href="#report">REPORT</a><a href="#port">PORT YOUR OWN</a><a href="../guide/">BUILD GUIDE</a>
 </nav>
 
 <div class="sent" id="sent" role="status">Thanks! Your report is on its way to Blairy.</div>
 
 <section class="pop" id="list">
-  <h2>Ports (122)</h2>
+  <h2>Ports (182)</h2>
   <p><button class="btn big" type="button" id="all">DOWNLOAD ALL</button><span class="size" id="all-size">every port on this page, in one zip</span></p>
-  <p class="note"><b>porter tested</b> = its porter ran it on a Mod Swapper. <b class="pink">untested</b> = built but not tried on hardware yet: some will work, some won't. Tried one? <a href="#report">Tell us</a>, it helps everyone.</p>
-  <input id="find" type="search" placeholder="Search 122 ports by name or author..." aria-label="Search ports">
+  <p class="note"><b>porter tested</b> = its porter ran it on a Mod Swapper. <b>starts ok</b> = it started and ran on a Mod Swapper, but hasn't been played much yet. <b class="pink">untested</b> = built but not tried on hardware yet: some will work, some won't. Tried one? <a href="#report">Tell us</a>, it helps everyone.</p>
+  <input id="find" type="search" placeholder="Search 182 ports by name or author..." aria-label="Search ports">
   <div class="tbl"><table>
     <tr><th>Port</th><th>Original by</th><th>Status</th><th></th></tr>
     <tr data-n="bbl jam box blairy (blairysbeatlab)"><td>BBL Jam Box <span class="ver">1.0.1</span></td>
       <td><a href="https://github.com/UnkleBlairy/BBL-JAM-BOX" target="_blank" rel="noopener">Blairy (blairysbeatlab)</a> <span class="ver">GPL</span></td><td><span class="chip ok">porter tested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="JAMBOX/JAMBOX.zip" download>DOWNLOAD</a> <a class="src" href="https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/tree/gh-pages/source/ports/jambox" target="_blank" rel="noopener">source</a></td></tr>
+    <tr data-n="a22 abektes"><td>A22 <span class="ver">1.0.1</span></td>
+      <td><a href="https://github.com/abektes/a22" target="_blank" rel="noopener">abektes</a> <span class="ver">MIT</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="A22/A22.zip" download>DOWNLOAD</a> <a class="src" href="A22/A22-source.zip" download>source</a></td></tr>
+    <tr data-n="aether jeanlucmouton30-jpg"><td>AETHER <span class="ver">2.0.4</span></td>
+      <td><a href="https://github.com/jeanlucmouton30-jpg/AETHER-FM1" target="_blank" rel="noopener">jeanlucmouton30-jpg</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="AETHER/AETHER.zip" download>DOWNLOAD</a> <a class="src" href="AETHER/AETHER-source.zip" download>source</a></td></tr>
+    <tr data-n="agtdeck kevin elliott"><td>AGTDECK <span class="ver">0.6.3</span></td>
+      <td><a href="https://github.com/kevinelliott/fm-1-agent-deck" target="_blank" rel="noopener">Kevin Elliott</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="AGTDECK/AGTDECK.zip" download>DOWNLOAD</a> <a class="src" href="AGTDECK/AGTDECK-source.zip" download>source</a></td></tr>
     <tr data-n="aisling stephencummins"><td>Aisling <span class="ver">1.6.1</span></td>
       <td><a href="https://github.com/stephencummins/fm1-aisling" target="_blank" rel="noopener">stephencummins</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="AISLING/AISLING.zip" download>DOWNLOAD</a> <a class="src" href="AISLING/AISLING-source.zip" download>source</a></td></tr>
+    <tr data-n="alter forban5929"><td>ALTER <span class="ver">1.1</span></td>
+      <td><a href="https://github.com/Forban5929/Alter-FM1" target="_blank" rel="noopener">Forban5929</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="ALTER/ALTER.zip" download>DOWNLOAD</a> <a class="src" href="ALTER/ALTER-source.zip" download>source</a></td></tr>
     <tr data-n="amb-1 charlesvestal"><td>AMB-1 <span class="ver">1.3.2</span></td>
       <td><a href="https://github.com/charlesvestal/fm1-amb" target="_blank" rel="noopener">charlesvestal</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="AMB1/AMB1.zip" download>DOWNLOAD</a> <a class="src" href="AMB1/AMB1-source.zip" download>source</a></td></tr>
@@ -138,12 +150,21 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="artihive khavld"><td>ARTIHIVE <span class="ver">2.0.6</span></td>
       <td><a href="https://github.com/KHAVld/ARTIHIVE" target="_blank" rel="noopener">KHAVld</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="ARTIHIVE/ARTIHIVE.zip" download>DOWNLOAD</a> <a class="src" href="ARTIHIVE/ARTIHIVE-source.zip" download>source</a></td></tr>
+    <tr data-n="atek303 animatek"><td>ATEK303 <span class="ver">1.6.1</span></td>
+      <td><a href="https://github.com/animatek/fm1-animatek" target="_blank" rel="noopener">Animatek</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="ATEK303/ATEK303.zip" download>DOWNLOAD</a> <a class="src" href="ATEK303/ATEK303-source.zip" download>source</a></td></tr>
     <tr data-n="b3 organ r-jeb"><td>B3 ORGAN <span class="ver">0.6.1</span></td>
       <td><a href="https://github.com/R-Jeb/setBfree-fm1" target="_blank" rel="noopener">R-Jeb</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="B3ORGAN/B3ORGAN.zip" download>DOWNLOAD</a> <a class="src" href="B3ORGAN/B3ORGAN-source.zip" download>source</a></td></tr>
+    <tr data-n="berlinan jiří píša"><td>Berlinan <span class="ver">0.5.1</span></td>
+      <td><a href="https://github.com/jiripisa/fm1-berlinan" target="_blank" rel="noopener">Jiří Píša</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="BERLINAN/BERLINAN.zip" download>DOWNLOAD</a> <a class="src" href="BERLINAN/BERLINAN-source.zip" download>source</a></td></tr>
     <tr data-n="bit-1 rustypawz"><td>BIT-1 <span class="ver">0.1</span></td>
       <td><a href="https://github.com/RustyPawz/fm1-HYP1" target="_blank" rel="noopener">RustyPawz</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="BIT1/BIT1.zip" download>DOWNLOAD</a> <a class="src" href="BIT1/BIT1-source.zip" download>source</a></td></tr>
+    <tr data-n="blop obsimo"><td>Blop <span class="ver">1.1.0</span></td>
+      <td><a href="https://github.com/OSR-Experiment/OSR-1" target="_blank" rel="noopener">Obsimo</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="BLOP/BLOP.zip" download>DOWNLOAD</a> <a class="src" href="BLOP/BLOP-source.zip" download>source</a></td></tr>
     <tr data-n="blues box provostprovost"><td>Blues Box <span class="ver">2.2.3</span></td>
       <td><a href="https://github.com/provostprovost/blues" target="_blank" rel="noopener">provostprovost</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="BLUESBOX/BLUESBOX.zip" download>DOWNLOAD</a> <a class="src" href="BLUESBOX/BLUESBOX-source.zip" download>source</a></td></tr>
@@ -153,33 +174,57 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="caravel bonszaimusic"><td>Caravel <span class="ver">1.2.0</span></td>
       <td><a href="https://github.com/bonszaimusic/caravel" target="_blank" rel="noopener">bonszaimusic</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CARAVEL/CARAVEL.zip" download>DOWNLOAD</a> <a class="src" href="CARAVEL/CARAVEL-source.zip" download>source</a></td></tr>
+    <tr data-n="carnac orbvorgis"><td>Carnac <span class="ver">0.9.6</span></td>
+      <td><a href="https://github.com/OwenKirby/carnac-os" target="_blank" rel="noopener">OrbVorgis</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="CARNAC/CARNAC.zip" download>DOWNLOAD</a> <a class="src" href="CARNAC/CARNAC-source.zip" download>source</a></td></tr>
     <tr data-n="castletunia provostprovost"><td>Castletunia <span class="ver">1.4.1</span></td>
       <td><a href="https://github.com/provostprovost/castletunia" target="_blank" rel="noopener">provostprovost</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CASTLETU/CASTLETU.zip" download>DOWNLOAD</a> <a class="src" href="CASTLETU/CASTLETU-source.zip" download>source</a></td></tr>
+    <tr data-n="chimera vocal shan-sherif"><td>Chimera Vocal <span class="ver">1.2.0</span></td>
+      <td><a href="https://github.com/shan-sherif/fm-1-chimera-vocal" target="_blank" rel="noopener">Shan-Sherif</a> <span class="ver">MPL / MIT</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="CHIMERA/CHIMERA.zip" download>DOWNLOAD</a> <a class="src" href="CHIMERA/CHIMERA-source.zip" download>source</a></td></tr>
     <tr data-n="chipbox pbarilla"><td>Chipbox <span class="ver">1.7.0-signatureshowcase</span></td>
       <td><a href="https://github.com/pbarilla/chipbox" target="_blank" rel="noopener">pbarilla</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CHIPBOX/CHIPBOX.zip" download>DOWNLOAD</a> <a class="src" href="CHIPBOX/CHIPBOX-source.zip" download>source</a></td></tr>
+    <tr data-n="choppah laurens profittlich"><td>CHOPPAH <span class="ver">1.6</span></td>
+      <td><a href="https://github.com/profikid/fm1-break-choppah" target="_blank" rel="noopener">Laurens Profittlich</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="CHOPPAH/CHOPPAH.zip" download>DOWNLOAD</a> <a class="src" href="CHOPPAH/CHOPPAH-source.zip" download>source</a></td></tr>
     <tr data-n="choralroot quixotic7"><td>ChoralRoot <span class="ver">0.46</span></td>
       <td><a href="https://github.com/Quixotic7/ChoralRootFM1" target="_blank" rel="noopener">Quixotic7</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CHORALRT/CHORALRT.zip" download>DOWNLOAD</a> <a class="src" href="CHORALRT/CHORALRT-source.zip" download>source</a></td></tr>
+    <tr data-n="clair piano simon tokumine"><td>Clair Piano <span class="ver">1.1</span></td>
+      <td><a href="https://github.com/tokumine/fm1-claire-piano" target="_blank" rel="noopener">Simon Tokumine</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="CLAIRPIA/CLAIRPIA.zip" download>DOWNLOAD</a> <a class="src" href="CLAIRPIA/CLAIRPIA-source.zip" download>source</a></td></tr>
+    <tr data-n="clavioline mammothcheese"><td>Clavioline <span class="ver">1.3</span></td>
+      <td><a href="https://github.com/MammothCheese/clavioline" target="_blank" rel="noopener">MammothCheese</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="CLAVIOLI/CLAVIOLI.zip" download>DOWNLOAD</a> <a class="src" href="CLAVIOLI/CLAVIOLI-source.zip" download>source</a></td></tr>
     <tr data-n="clipper isod89"><td>CLIPPER <span class="ver">1.3.1</span></td>
       <td><a href="https://github.com/isod89/clipper-fm1" target="_blank" rel="noopener">isod89</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CLIPPER/CLIPPER.zip" download>DOWNLOAD</a> <a class="src" href="CLIPPER/CLIPPER-source.zip" download>source</a></td></tr>
     <tr data-n="conductor mammothcheese"><td>CONDUCTOR <span class="ver">1.0</span></td>
       <td><a href="https://github.com/MammothCheese/conductor" target="_blank" rel="noopener">MammothCheese</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CONDUCTO/CONDUCTO.zip" download>DOWNLOAD</a> <a class="src" href="CONDUCTO/CONDUCTO-source.zip" download>source</a></td></tr>
+    <tr data-n="coqui saulofilho"><td>COQUI <span class="ver">1.1.2</span></td>
+      <td><a href="https://github.com/saulofilho/coqui-fm1" target="_blank" rel="noopener">saulofilho</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="COQUI/COQUI.zip" download>DOWNLOAD</a> <a class="src" href="COQUI/COQUI-source.zip" download>source</a></td></tr>
     <tr data-n="coralflower ficusficusov"><td>CoralFlower <span class="ver">0.7.1</span></td>
       <td><a href="https://github.com/FicusFicusov/CoralFlower" target="_blank" rel="noopener">FicusFicusov</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CORALFLW/CORALFLW.zip" download>DOWNLOAD</a> <a class="src" href="CORALFLW/CORALFLW-source.zip" download>source</a></td></tr>
     <tr data-n="cs-1 twochannels"><td>CS-1 <span class="ver">2026.10</span></td>
       <td><a href="https://github.com/twochannels/CS-1" target="_blank" rel="noopener">twochannels</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CS1/CS1.zip" download>DOWNLOAD</a> <a class="src" href="CS1/CS1-source.zip" download>source</a></td></tr>
+    <tr data-n="ctl-1 charles vestal"><td>CTL-1 <span class="ver">1.1.1</span></td>
+      <td><a href="https://github.com/charlesvestal/fm1-ctl" target="_blank" rel="noopener">Charles Vestal</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="CTL/CTL.zip" download>DOWNLOAD</a> <a class="src" href="CTL/CTL-source.zip" download>source</a></td></tr>
     <tr data-n="cty-1 rustypawz"><td>CTY-1 <span class="ver">0.1</span></td>
       <td><a href="https://github.com/RustyPawz/fm1-HYP1" target="_blank" rel="noopener">RustyPawz</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CTY1/CTY1.zip" download>DOWNLOAD</a> <a class="src" href="CTY1/CTY1-source.zip" download>source</a></td></tr>
     <tr data-n="cultbox beatcult"><td>CULTBOX <span class="ver">1.2</span></td>
       <td><a href="https://github.com/beatcult/CULTBOX" target="_blank" rel="noopener">beatcult</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="CULTBOX/CULTBOX.zip" download>DOWNLOAD</a> <a class="src" href="CULTBOX/CULTBOX-source.zip" download>source</a></td></tr>
+    <tr data-n="dabke studiomorphik"><td>DABKE <span class="ver">0.22-beta</span></td>
+      <td><a href="https://github.com/wissamsader/dabke" target="_blank" rel="noopener">STUDIOMORPHIK</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="DABKE/DABKE.zip" download>DOWNLOAD</a> <a class="src" href="DABKE/DABKE-source.zip" download>source</a></td></tr>
     <tr data-n="dark-1 sparky480v"><td>Dark-1 <span class="ver">1.0.7</span></td>
       <td><a href="https://github.com/sparky480v/Dark-1" target="_blank" rel="noopener">sparky480v</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="DARK1/DARK1.zip" download>DOWNLOAD</a> <a class="src" href="DARK1/DARK1-source.zip" download>source</a></td></tr>
@@ -195,15 +240,27 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="drumlab pbarilla"><td>Drumlab <span class="ver">1.0.0-graduationday</span></td>
       <td><a href="https://github.com/pbarilla/drumlab" target="_blank" rel="noopener">pbarilla</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="DRUMLAB/DRUMLAB.zip" download>DOWNLOAD</a> <a class="src" href="DRUMLAB/DRUMLAB-source.zip" download>source</a></td></tr>
+    <tr data-n="drumtonic federico ciapi"><td>Drumtonic <span class="ver">0.9.10</span></td>
+      <td><a href="https://github.com/fc79/drumtonic" target="_blank" rel="noopener">Federico Ciapi</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="DRUMTONI/DRUMTONI.zip" download>DOWNLOAD</a> <a class="src" href="DRUMTONI/DRUMTONI-source.zip" download>source</a></td></tr>
     <tr data-n="dub-1 sbegueria"><td>Dub-1 <span class="ver">1.5.0</span></td>
       <td><a href="https://github.com/sbegueria/fm1-dub" target="_blank" rel="noopener">sbegueria</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="DUB1/DUB1.zip" download>DOWNLOAD</a> <a class="src" href="DUB1/DUB1-source.zip" download>source</a></td></tr>
+    <tr data-n="dubplate kylewerle"><td>DUBPLATE <span class="ver">0.9.4</span></td>
+      <td><a href="https://github.com/kylewerle/dubplate" target="_blank" rel="noopener">KyleWerle</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="DUBPLATE/DUBPLATE.zip" download>DOWNLOAD</a> <a class="src" href="DUBPLATE/DUBPLATE-source.zip" download>source</a></td></tr>
     <tr data-n="duell oscillr"><td>Duell <span class="ver">1.3.7</span></td>
       <td><a href="https://github.com/oscillr/DUELL" target="_blank" rel="noopener">oscillr</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="DUELL/DUELL.zip" download>DOWNLOAD</a> <a class="src" href="DUELL/DUELL-source.zip" download>source</a></td></tr>
     <tr data-n="dungeon tracker bourbonwx"><td>Dungeon Tracker <span class="ver">1.5</span></td>
       <td><a href="https://github.com/BourbonWX/Dungeon-Tracker" target="_blank" rel="noopener">BourbonWX</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="DUNGEONT/DUNGEONT.zip" download>DOWNLOAD</a> <a class="src" href="DUNGEONT/DUNGEONT-source.zip" download>source</a></td></tr>
+    <tr data-n="døg-5 ziggy (døgs)"><td>DØG-5 <span class="ver">0.5.1</span></td>
+      <td><a href="https://github.com/vincentzsk-prod/dog5" target="_blank" rel="noopener">ZIGGY (DØGS)</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="DG5/DG5.zip" download>DOWNLOAD</a> <a class="src" href="DG5/DG5-source.zip" download>source</a></td></tr>
+    <tr data-n="echofield philipsknobs"><td>EchoField <span class="ver">0.2.15</span></td>
+      <td><a href="https://github.com/Philip-Bos/echofield-fm1" target="_blank" rel="noopener">PhilipsKnobs</a> <span class="ver">MIT</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="ECHOFLD/ECHOFLD.zip" download>DOWNLOAD</a> <a class="src" href="ECHOFLD/ECHOFLD-source.zip" download>source</a></td></tr>
     <tr data-n="eco-1 rustypawz"><td>ECO-1 <span class="ver">0.1</span></td>
       <td><a href="https://github.com/RustyPawz/fm1-HYP1" target="_blank" rel="noopener">RustyPawz</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="ECO1/ECO1.zip" download>DOWNLOAD</a> <a class="src" href="ECO1/ECO1-source.zip" download>source</a></td></tr>
@@ -213,6 +270,9 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="estampie ocean"><td>ESTAMPIE <span class="ver">0.4.0</span></td>
       <td><a href="https://github.com/ocean/estampie" target="_blank" rel="noopener">ocean</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="ESTAMPIE/ESTAMPIE.zip" download>DOWNLOAD</a> <a class="src" href="ESTAMPIE/ESTAMPIE-source.zip" download>source</a></td></tr>
+    <tr data-n="faded signal a.v. (aveycole)"><td>Faded Signal <span class="ver">3.7</span></td>
+      <td><a href="https://github.com/aveycole/faded-signal-fm1" target="_blank" rel="noopener">A.V. (AveyCole)</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="FADEDSIG/FADEDSIG.zip" download>DOWNLOAD</a> <a class="src" href="FADEDSIG/FADEDSIG-source.zip" download>source</a></td></tr>
     <tr data-n="fart machine adamcharleswilsonmusic-code"><td>Fart Machine <span class="ver">1.1.0</span></td>
       <td><a href="https://github.com/adamcharleswilsonmusic-code/Fart-Machine-One" target="_blank" rel="noopener">adamcharleswilsonmusic-code</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FARTM/FARTM.zip" download>DOWNLOAD</a> <a class="src" href="FARTM/FARTM-source.zip" download>source</a></td></tr>
@@ -234,21 +294,39 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="fm-106 patttf"><td>FM-106 <span class="ver">1.02</span></td>
       <td><a href="https://github.com/PatttF/fm-106" target="_blank" rel="noopener">PatttF</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FM106/FM106.zip" download>DOWNLOAD</a> <a class="src" href="FM106/FM106-source.zip" download>source</a></td></tr>
+    <tr data-n="fm1 pocket tutor wellington saam"><td>FM1 Pocket Tutor <span class="ver">0.7</span></td>
+      <td><a href="https://github.com/wellingtonsaam/fm1-pocket-tutor" target="_blank" rel="noopener">Wellington Saam</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="FM1POCKE/FM1POCKE.zip" download>DOWNLOAD</a> <a class="src" href="FM1POCKE/FM1POCKE-source.zip" download>source</a></td></tr>
     <tr data-n="fm1 quest hericdk"><td>FM1 Quest <span class="ver">43</span></td>
       <td><a href="https://github.com/hericdk/fm1-quest" target="_blank" rel="noopener">hericdk</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="QUEST/QUEST.zip" download>DOWNLOAD</a> <a class="src" href="QUEST/QUEST-source.zip" download>source</a></td></tr>
+    <tr data-n="fm1 yoga michael milz"><td>FM1 YOGA <span class="ver">1.0</span></td>
+      <td><a href="https://github.com/michamilz/fm1-yoga" target="_blank" rel="noopener">Michael Milz</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="FM1YOGA/FM1YOGA.zip" download>DOWNLOAD</a> <a class="src" href="FM1YOGA/FM1YOGA-source.zip" download>source</a></td></tr>
     <tr data-n="fm1-800 morbious22"><td>FM1-800 <span class="ver">0.12.5</span></td>
       <td><a href="https://github.com/morbious22/FM1-800" target="_blank" rel="noopener">morbious22</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FM1800/FM1800.zip" download>DOWNLOAD</a> <a class="src" href="FM1800/FM1800-source.zip" download>source</a></td></tr>
+    <tr data-n="fm1-chord math0ne"><td>fm1-chord <span class="ver">0.3</span></td>
+      <td><a href="https://github.com/math0ne/fm1-chord" target="_blank" rel="noopener">math0ne</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="CHORD/CHORD.zip" download>DOWNLOAD</a> <a class="src" href="CHORD/CHORD-source.zip" download>source</a></td></tr>
     <tr data-n="fmav-1 wootr0p"><td>FMav-1 <span class="ver">0.6.4</span></td>
       <td><a href="https://github.com/wootr0p/fmav1" target="_blank" rel="noopener">wootr0p</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FMAV1/FMAV1.zip" download>DOWNLOAD</a> <a class="src" href="FMAV1/FMAV1-source.zip" download>source</a></td></tr>
+    <tr data-n="fmdj deadactive"><td>FMDj <span class="ver">2026.10.22</span></td>
+      <td><a href="https://github.com/DeadActive/FMDj" target="_blank" rel="noopener">DEADACTIVE</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="FMDJ/FMDJ.zip" download>DOWNLOAD</a> <a class="src" href="FMDJ/FMDJ-source.zip" download>source</a></td></tr>
     <tr data-n="fmel-1 antonioaltea"><td>FMEL-1 <span class="ver">1.3</span></td>
       <td><a href="https://github.com/AntonioAltea/fmel-1" target="_blank" rel="noopener">AntonioAltea</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FMEL1/FMEL1.zip" download>DOWNLOAD</a> <a class="src" href="FMEL1/FMEL1-source.zip" download>source</a></td></tr>
     <tr data-n="fmini-1 ruppert"><td>FMini-1 <span class="ver">2.6.0</span></td>
       <td><a href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">ruppert</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FMINI/FMINI.zip" download>DOWNLOAD</a> <a class="src" href="FMINI/FMINI-source.zip" download>source</a></td></tr>
+    <tr data-n="fmini-1 pro georgiy mogelashvili"><td>FMini-1 Pro <span class="ver">1.0.3</span></td>
+      <td><a href="https://github.com/glamcoder/fmini-1-pro" target="_blank" rel="noopener">Georgiy Mogelashvili</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="FMINI1/FMINI1.zip" download>DOWNLOAD</a> <a class="src" href="FMINI1/FMINI1-source.zip" download>source</a></td></tr>
+    <tr data-n="fmkick david amo"><td>FMKick <span class="ver">0.5.1</span></td>
+      <td><a href="https://github.com/davidamomusic/fm-kick" target="_blank" rel="noopener">David Amo</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="FMKICK/FMKICK.zip" download>DOWNLOAD</a> <a class="src" href="FMKICK/FMKICK-source.zip" download>source</a></td></tr>
     <tr data-n="fomni charlesvestal"><td>FoMni <span class="ver">0.5</span></td>
       <td><a href="https://github.com/charlesvestal/fm1-fomni" target="_blank" rel="noopener">charlesvestal</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FOMNI/FOMNI.zip" download>DOWNLOAD</a> <a class="src" href="FOMNI/FOMNI-source.zip" download>source</a></td></tr>
@@ -261,12 +339,18 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="fumi-1 cartesive"><td>FuMi-1 <span class="ver">1.1.1</span></td>
       <td><a href="https://github.com/cartesive/fumi-1" target="_blank" rel="noopener">cartesive</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="FUMI/FUMI.zip" download>DOWNLOAD</a> <a class="src" href="FUMI/FUMI-source.zip" download>source</a></td></tr>
+    <tr data-n="gabberkix presethead"><td>GABBERKIX <span class="ver">1.1.0</span></td>
+      <td><a href="https://github.com/ejtb76/gabberkix" target="_blank" rel="noopener">Presethead</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="GABBERKI/GABBERKI.zip" download>DOWNLOAD</a> <a class="src" href="GABBERKI/GABBERKI-source.zip" download>source</a></td></tr>
     <tr data-n="gammawave fvalente"><td>GammaWave <span class="ver">1.2.1</span></td>
       <td><a href="https://github.com/fvalente/GammaWave-FM1" target="_blank" rel="noopener">fvalente</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="GAMMAWAV/GAMMAWAV.zip" download>DOWNLOAD</a> <a class="src" href="GAMMAWAV/GAMMAWAV-source.zip" download>source</a></td></tr>
     <tr data-n="ghoulbox jasonpersinger"><td>Ghoulbox <span class="ver">2.4</span></td>
       <td><a href="https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth" target="_blank" rel="noopener">jasonpersinger</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="GHOUL/GHOUL.zip" download>DOWNLOAD</a> <a class="src" href="GHOUL/GHOUL-source.zip" download>source</a></td></tr>
+    <tr data-n="gl!tch saulofilho"><td>GL!TCH <span class="ver">3.2</span></td>
+      <td><a href="https://github.com/saulofilho/glitch" target="_blank" rel="noopener">saulofilho</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="GLITCH/GLITCH.zip" download>DOWNLOAD</a> <a class="src" href="GLITCH/GLITCH-source.zip" download>source</a></td></tr>
     <tr data-n="golana gadlele"><td>Golana <span class="ver">1.3</span></td>
       <td><a href="https://github.com/Gadlele/Golana" target="_blank" rel="noopener">Gadlele</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="GOLANA/GOLANA.zip" download>DOWNLOAD</a> <a class="src" href="GOLANA/GOLANA-source.zip" download>source</a></td></tr>
@@ -282,6 +366,9 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="guru-600 marcgoudy"><td>Guru-600 <span class="ver">1.4.0</span></td>
       <td><a href="https://github.com/MarcGoudy/guru-600" target="_blank" rel="noopener">MarcGoudy</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="GURU600/GURU600.zip" download>DOWNLOAD</a> <a class="src" href="GURU600/GURU600-source.zip" download>source</a></td></tr>
+    <tr data-n="h1 jake handy"><td>h1 <span class="ver">0.4.0</span></td>
+      <td><a href="https://github.com/jakehandy/h1" target="_blank" rel="noopener">Jake Handy</a> <span class="ver">MIT</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="H1/H1.zip" download>DOWNLOAD</a> <a class="src" href="H1/H1-source.zip" download>source</a></td></tr>
     <tr data-n="hadal-1 sparky480v"><td>HADAL-1 <span class="ver">1.0.1</span></td>
       <td><a href="https://github.com/sparky480v/hadal-1" target="_blank" rel="noopener">sparky480v</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="HADAL1/HADAL1.zip" download>DOWNLOAD</a> <a class="src" href="HADAL1/HADAL1-source.zip" download>source</a></td></tr>
@@ -291,6 +378,9 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="hortator deadactive"><td>Hortator <span class="ver">1.0.1</span></td>
       <td><a href="https://github.com/deadactive/hortator" target="_blank" rel="noopener">deadactive</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="HORTATOR/HORTATOR.zip" download>DOWNLOAD</a> <a class="src" href="HORTATOR/HORTATOR-source.zip" download>source</a></td></tr>
+    <tr data-n="hortator-bt deadactive"><td>Hortator-BT <span class="ver">1.0.1</span></td>
+      <td><a href="https://github.com/deadactive/hortator" target="_blank" rel="noopener">DEADACTIVE</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="HORTBT/HORTBT.zip" download>DOWNLOAD</a> <a class="src" href="HORTBT/HORTBT-source.zip" download>source</a></td></tr>
     <tr data-n="hyp-1 rustypawz"><td>HYP-1 <span class="ver">1.5.70</span></td>
       <td><a href="https://github.com/RustyPawz/fm1-HYP1" target="_blank" rel="noopener">RustyPawz</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="HYP1/HYP1.zip" download>DOWNLOAD</a> <a class="src" href="HYP1/HYP1-source.zip" download>source</a></td></tr>
@@ -312,12 +402,33 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="kawa guizmoh"><td>KAWA <span class="ver">0.9</span></td>
       <td><a href="https://github.com/Guizmoh/Kawa-Tracker-Fm1" target="_blank" rel="noopener">Guizmoh</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="KAWA/KAWA.zip" download>DOWNLOAD</a> <a class="src" href="KAWA/KAWA-source.zip" download>source</a></td></tr>
+    <tr data-n="keystep one dzwerg"><td>keySTEP ONE <span class="ver">0.5.42</span></td>
+      <td><a href="https://github.com/dzwerg/keySTEP-ONE" target="_blank" rel="noopener">dzwerg</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="KEYSTEPO/KEYSTEPO.zip" download>DOWNLOAD</a> <a class="src" href="KEYSTEPO/KEYSTEPO-source.zip" download>source</a></td></tr>
     <tr data-n="kurzhaar, der basshund kurzhaar168"><td>Kurzhaar, der Basshund <span class="ver">1.1</span></td>
       <td><a href="https://github.com/kurzhaar168/kurzhaar" target="_blank" rel="noopener">kurzhaar168</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="KURZHAAR/KURZHAAR.zip" download>DOWNLOAD</a> <a class="src" href="KURZHAAR/KURZHAAR-source.zip" download>source</a></td></tr>
+    <tr data-n="loaf breaker flexor"><td>LOAF BREAKER <span class="ver">0.9.78</span></td>
+      <td><a href="https://github.com/FLEXOR-R/loaf-breaker" target="_blank" rel="noopener">FLEXOR</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="LOAFBREA/LOAFBREA.zip" download>DOWNLOAD</a> <a class="src" href="LOAFBREA/LOAFBREA-source.zip" download>source</a></td></tr>
     <tr data-n="lof-1 rustypawz"><td>LOF-1 <span class="ver">0.1</span></td>
       <td><a href="https://github.com/RustyPawz/fm1-HYP1" target="_blank" rel="noopener">RustyPawz</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="LOF1/LOF1.zip" download>DOWNLOAD</a> <a class="src" href="LOF1/LOF1-source.zip" download>source</a></td></tr>
+    <tr data-n="loom fm-1 co-oscillator"><td>Loom FM-1 <span class="ver">1.8.9.1</span></td>
+      <td><a href="https://github.com/Co-oscillator/Loom-FM-1" target="_blank" rel="noopener">Co-oscillator</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="LOOMFM1/LOOMFM1.zip" download>DOWNLOAD</a> <a class="src" href="LOOMFM1/LOOMFM1-source.zip" download>source</a></td></tr>
+    <tr data-n="loom-8 charles vestal"><td>LOOM-8 <span class="ver">0.42.1</span></td>
+      <td><a href="https://github.com/charlesvestal/fm1-loom" target="_blank" rel="noopener">Charles Vestal</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="LOOM8/LOOM8.zip" download>DOWNLOAD</a> <a class="src" href="LOOM8/LOOM8-source.zip" download>source</a></td></tr>
+    <tr data-n="loopheads jaak st-jaaques"><td>LOOPHEADS <span class="ver">0.1.3</span></td>
+      <td><a href="https://github.com/jaak-stjaaques/LOOPHEADS-public" target="_blank" rel="noopener">Jaak St-Jaaques</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="LOOPHEAD/LOOPHEAD.zip" download>DOWNLOAD</a> <a class="src" href="LOOPHEAD/LOOPHEAD-source.zip" download>source</a></td></tr>
+    <tr data-n="m-vance kris (bk40-home)"><td>M-Vance <span class="ver">4.4.1</span></td>
+      <td><a href="https://github.com/bk40-home/M-vance" target="_blank" rel="noopener">Kris (bk40-home)</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="MVANCE/MVANCE.zip" download>DOWNLOAD</a> <a class="src" href="MVANCE/MVANCE-source.zip" download>source</a></td></tr>
+    <tr data-n="m-vsynth2 kris (bk40-home)"><td>M-Vsynth2 <span class="ver">1.8</span></td>
+      <td><a href="https://github.com/bk40-home/M-Vsynth2" target="_blank" rel="noopener">Kris (bk40-home)</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="MVSYNTH2/MVSYNTH2.zip" download>DOWNLOAD</a> <a class="src" href="MVSYNTH2/MVSYNTH2-source.zip" download>source</a></td></tr>
     <tr data-n="makohai delirioux"><td>Makohai <span class="ver">1.4</span></td>
       <td><a href="https://github.com/delirioux/makohai" target="_blank" rel="noopener">delirioux</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MAKOHAI/MAKOHAI.zip" download>DOWNLOAD</a> <a class="src" href="MAKOHAI/MAKOHAI-source.zip" download>source</a></td></tr>
@@ -330,6 +441,12 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="melodee keremimo"><td>Melodee <span class="ver">1.6.1</span></td>
       <td><a href="https://github.com/keremimo/melodee" target="_blank" rel="noopener">keremimo</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MELODEE/MELODEE.zip" download>DOWNLOAD</a> <a class="src" href="MELODEE/MELODEE-source.zip" download>source</a></td></tr>
+    <tr data-n="mighty arcade moby pixel"><td>Mighty Arcade <span class="ver">1.0</span></td>
+      <td><a href="https://github.com/NickCulbertson/FM1-Mighty-Arcade" target="_blank" rel="noopener">Moby Pixel</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="MARCADE/MARCADE.zip" download>DOWNLOAD</a> <a class="src" href="MARCADE/MARCADE-source.zip" download>source</a></td></tr>
+    <tr data-n="mighty arp moby pixel"><td>Mighty Arp <span class="ver">1.5</span></td>
+      <td><a href="https://github.com/NickCulbertson/FM1-Mighty-Arp" target="_blank" rel="noopener">Moby Pixel</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="MIGHTYAR/MIGHTYAR.zip" download>DOWNLOAD</a> <a class="src" href="MIGHTYAR/MIGHTYAR-source.zip" download>source</a></td></tr>
     <tr data-n="min-1 reytian"><td>Min-1 <span class="ver">0.2.1</span></td>
       <td><a href="https://github.com/Reytian/fm1-min1" target="_blank" rel="noopener">Reytian</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MIN1/MIN1.zip" download>DOWNLOAD</a> <a class="src" href="MIN1/MIN1-source.zip" download>source</a></td></tr>
@@ -342,15 +459,27 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="mnm1 galfaroth"><td>MNM1 <span class="ver">1.0.1</span></td>
       <td><a href="https://github.com/galfaroth/mnm1" target="_blank" rel="noopener">galfaroth</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MNM1/MNM1.zip" download>DOWNLOAD</a> <a class="src" href="MNM1/MNM1-source.zip" download>source</a></td></tr>
+    <tr data-n="modelar hirakos"><td>MODELAR <span class="ver">0.3</span></td>
+      <td><a href="https://github.com/hirakos999/MODELAR" target="_blank" rel="noopener">Hirakos</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="MODELAR/MODELAR.zip" download>DOWNLOAD</a> <a class="src" href="MODELAR/MODELAR-source.zip" download>source</a></td></tr>
     <tr data-n="monk-1 charlesvestal"><td>MONK-1 <span class="ver">0.10</span></td>
       <td><a href="https://github.com/charlesvestal/fm1-monk" target="_blank" rel="noopener">charlesvestal</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MONK1/MONK1.zip" download>DOWNLOAD</a> <a class="src" href="MONK1/MONK1-source.zip" download>source</a></td></tr>
     <tr data-n="mono2k inigohernandez"><td>MONO2K <span class="ver">1.13</span></td>
       <td><a href="https://github.com/InigoHernandez/mono2k" target="_blank" rel="noopener">InigoHernandez</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span></td>
       <td><a class="btn sm" href="MONO2K/MONO2K.zip" download>DOWNLOAD</a> <a class="src" href="MONO2K/MONO2K-source.zip" download>source</a></td></tr>
+    <tr data-n="monodrone michael monoeater"><td>Monodrone <span class="ver">1.5</span></td>
+      <td><a href="https://github.com/monoeater/fm-1_monodrone" target="_blank" rel="noopener">Michael Monoeater</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="MONODRON/MONODRON.zip" download>DOWNLOAD</a> <a class="src" href="MONODRON/MONODRON-source.zip" download>source</a></td></tr>
     <tr data-n="morpheus benbadio"><td>Morpheus <span class="ver">1.0.0</span></td>
       <td><a href="https://github.com/benbadio/morpheus-fm1" target="_blank" rel="noopener">benbadio</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MORPHEUS/MORPHEUS.zip" download>DOWNLOAD</a> <a class="src" href="MORPHEUS/MORPHEUS-source.zip" download>source</a></td></tr>
+    <tr data-n="moss-1 theo wecker"><td>MOSS-1 <span class="ver">1.0</span></td>
+      <td><a href="https://github.com/theowecker/fm1-moss" target="_blank" rel="noopener">Theo Wecker</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="MOSS1/MOSS1.zip" download>DOWNLOAD</a> <a class="src" href="MOSS1/MOSS1-source.zip" download>source</a></td></tr>
+    <tr data-n="mumble kiryl dziamura"><td>Mumble <span class="ver">0.1.1</span></td>
+      <td><a href="https://github.com/kdziamura/fm1-mumble" target="_blank" rel="noopener">Kiryl Dziamura</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="MUMBLE/MUMBLE.zip" download>DOWNLOAD</a> <a class="src" href="MUMBLE/MUMBLE-source.zip" download>source</a></td></tr>
     <tr data-n="mutable dreams kidbee85-beep"><td>Mutable Dreams <span class="ver">1.0</span></td>
       <td><a href="https://github.com/kidbee85-beep/mutable-dreams" target="_blank" rel="noopener">kidbee85-beep</a> <span class="ver">MIT</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="MUTABLE/MUTABLE.zip" download>DOWNLOAD</a> <a class="src" href="MUTABLE/MUTABLE-source.zip" download>source</a></td></tr>
@@ -372,27 +501,51 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="obervave zvenson"><td>OberVave <span class="ver">3.5.4</span></td>
       <td><a href="https://github.com/zvenson/obervave" target="_blank" rel="noopener">zvenson</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="OBERVAVE/OBERVAVE.zip" download>DOWNLOAD</a> <a class="src" href="OBERVAVE/OBERVAVE-source.zip" download>source</a></td></tr>
+    <tr data-n="obscura line mammothcheese"><td>Obscura Line <span class="ver">1.1</span></td>
+      <td><a href="https://github.com/MammothCheese/obscuraline" target="_blank" rel="noopener">MammothCheese</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="OBSCURAL/OBSCURAL.zip" download>DOWNLOAD</a> <a class="src" href="OBSCURAL/OBSCURAL-source.zip" download>source</a></td></tr>
+    <tr data-n="offworld swtdr34mz"><td>OFFWORLD <span class="ver">0.7.0</span></td>
+      <td><a href="https://github.com/swtdr34mz-afk/offworld" target="_blank" rel="noopener">swtdr34mz</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="OFFWORLD/OFFWORLD.zip" download>DOWNLOAD</a> <a class="src" href="OFFWORLD/OFFWORLD-source.zip" download>source</a></td></tr>
     <tr data-n="orbit dspaudio"><td>ORBIT <span class="ver">1.0.1B</span></td>
       <td><a href="https://github.com/dspaudio/orbit" target="_blank" rel="noopener">dspaudio</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="ORBIT/ORBIT.zip" download>DOWNLOAD</a> <a class="src" href="ORBIT/ORBIT-source.zip" download>source</a></td></tr>
     <tr data-n="p-vox hanzvolt"><td>P-Vox <span class="ver">1.0-7869</span></td>
       <td><a href="https://github.com/HanzVolt/P-Vox" target="_blank" rel="noopener">HanzVolt</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="PVOX/PVOX.zip" download>DOWNLOAD</a> <a class="src" href="PVOX/PVOX-source.zip" download>source</a></td></tr>
+    <tr data-n="paperlagoon hacha"><td>PaperLagoon <span class="ver">1.2</span></td>
+      <td><a href="https://github.com/hacha/paperlagoon" target="_blank" rel="noopener">hacha</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="PAPERLAG/PAPERLAG.zip" download>DOWNLOAD</a> <a class="src" href="PAPERLAG/PAPERLAG-source.zip" download>source</a></td></tr>
+    <tr data-n="patchwerk matt kuebrich"><td>Patchwerk <span class="ver">1.0.3</span></td>
+      <td><a href="https://github.com/MattKuebrich/patchwerk" target="_blank" rel="noopener">Matt Kuebrich</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="PATCHWRK/PATCHWRK.zip" download>DOWNLOAD</a> <a class="src" href="PATCHWRK/PATCHWRK-source.zip" download>source</a></td></tr>
     <tr data-n="penumbra madmooneyham"><td>Penumbra <span class="ver">1.12</span></td>
       <td><a href="https://github.com/MadMooneyham/Penumbra" target="_blank" rel="noopener">MadMooneyham</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="PENUMBRA/PENUMBRA.zip" download>DOWNLOAD</a> <a class="src" href="PENUMBRA/PENUMBRA-source.zip" download>source</a></td></tr>
     <tr data-n="perf-1 deamonslinky"><td>PERF-1 <span class="ver">0.17.0</span></td>
       <td><a href="https://github.com/deamonSLINKY/PERF-1" target="_blank" rel="noopener">deamonSLINKY</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="PERF1/PERF1.zip" download>DOWNLOAD</a> <a class="src" href="PERF1/PERF1-source.zip" download>source</a></td></tr>
+    <tr data-n="polly charles vestal"><td>Polly <span class="ver">0.6.5</span></td>
+      <td><a href="https://github.com/charlesvestal/fm1-polly" target="_blank" rel="noopener">Charles Vestal</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="POLLY/POLLY.zip" download>DOWNLOAD</a> <a class="src" href="POLLY/POLLY-source.zip" download>source</a></td></tr>
     <tr data-n="purplemonkey quixotic7"><td>PurpleMonkey <span class="ver">0.12</span></td>
       <td><a href="https://github.com/Quixotic7/PurpleMonkeyFM1" target="_blank" rel="noopener">Quixotic7</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="PURPLEMK/PURPLEMK.zip" download>DOWNLOAD</a> <a class="src" href="PURPLEMK/PURPLEMK-source.zip" download>source</a></td></tr>
     <tr data-n="quantum gammawave guillel51"><td>Quantum GammaWave <span class="ver">2.3.16</span></td>
       <td><a href="https://github.com/Guillel51/Quantum-GammaWave" target="_blank" rel="noopener">Guillel51</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="QUANTUMG/QUANTUMG.zip" download>DOWNLOAD</a> <a class="src" href="QUANTUMG/QUANTUMG-source.zip" download>source</a></td></tr>
+    <tr data-n="quartet mammothcheese"><td>Quartet <span class="ver">3.2</span></td>
+      <td><a href="https://github.com/MammothCheese/quartet" target="_blank" rel="noopener">MammothCheese</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="QUARTET/QUARTET.zip" download>DOWNLOAD</a> <a class="src" href="QUARTET/QUARTET-source.zip" download>source</a></td></tr>
+    <tr data-n="quartz f0nski"><td>QUARTZ <span class="ver">0.11</span></td>
+      <td><a href="https://github.com/F0nski/quartz" target="_blank" rel="noopener">f0nski</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="QUARTZ/QUARTZ.zip" download>DOWNLOAD</a> <a class="src" href="QUARTZ/QUARTZ-source.zip" download>source</a></td></tr>
     <tr data-n="ravel de-pattern"><td>Ravel <span class="ver">1.46.0</span></td>
       <td><a href="https://github.com/De-Pattern/Ravel_FM1" target="_blank" rel="noopener">De-Pattern</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="RAVEL/RAVEL.zip" download>DOWNLOAD</a> <a class="src" href="RAVEL/RAVEL-source.zip" download>source</a></td></tr>
+    <tr data-n="rhinotiger hacha"><td>RhinoTiger <span class="ver">1.3</span></td>
+      <td><a href="https://github.com/hacha/rhinotiger" target="_blank" rel="noopener">hacha</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="RHINOTIG/RHINOTIG.zip" download>DOWNLOAD</a> <a class="src" href="RHINOTIG/RHINOTIG-source.zip" download>source</a></td></tr>
     <tr data-n="s1vave andrewgg88"><td>S1Vave <span class="ver">2.0.1</span></td>
       <td><a href="https://github.com/AndrewGG88/S1Vave" target="_blank" rel="noopener">AndrewGG88</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="S1VAVE/S1VAVE.zip" download>DOWNLOAD</a> <a class="src" href="S1VAVE/S1VAVE-source.zip" download>source</a></td></tr>
@@ -444,6 +597,18 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="splitmilk mammothcheese"><td>SPLITMILK <span class="ver">1.0</span></td>
       <td><a href="https://github.com/MammothCheese/SPLITMILK" target="_blank" rel="noopener">MammothCheese</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="SPLITMIL/SPLITMIL.zip" download>DOWNLOAD</a> <a class="src" href="SPLITMIL/SPLITMIL-source.zip" download>source</a></td></tr>
+    <tr data-n="stranger synth swtdr34mz"><td>Stranger Synth <span class="ver">1.0</span></td>
+      <td><a href="https://github.com/swtdr34mz-afk/stranger_synth" target="_blank" rel="noopener">swtdr34mz</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="STRANGER/STRANGER.zip" download>DOWNLOAD</a> <a class="src" href="STRANGER/STRANGER-source.zip" download>source</a></td></tr>
+    <tr data-n="sy1 fenderberg"><td>SY1 <span class="ver">1.0.0</span></td>
+      <td><a href="https://github.com/fenderberg/fm1-sy1" target="_blank" rel="noopener">Fenderberg</a> <span class="ver">MIT</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="SY1/SY1.zip" download>DOWNLOAD</a> <a class="src" href="SY1/SY1-source.zip" download>source</a></td></tr>
+    <tr data-n="tastywaves marksweiss"><td>TastyWaves <span class="ver">1.0.1</span></td>
+      <td><a href="https://github.com/marksweiss/tastywaves" target="_blank" rel="noopener">marksweiss</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="TASTYWAV/TASTYWAV.zip" download>DOWNLOAD</a> <a class="src" href="TASTYWAV/TASTYWAV-source.zip" download>source</a></td></tr>
+    <tr data-n="textura leonardo mirabal"><td>Textura <span class="ver">0.3.0</span></td>
+      <td><a href="https://github.com/leonardoMirabal/textura" target="_blank" rel="noopener">Leonardo Mirabal</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="TEXTURA/TEXTURA.zip" download>DOWNLOAD</a> <a class="src" href="TEXTURA/TEXTURA-source.zip" download>source</a></td></tr>
     <tr data-n="tonitor nzimas"><td>TONITOR <span class="ver">2026.11.10</span></td>
       <td><a href="https://github.com/nzimas/tonitor" target="_blank" rel="noopener">nzimas</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="TONITOR/TONITOR.zip" download>DOWNLOAD</a> <a class="src" href="TONITOR/TONITOR-source.zip" download>source</a></td></tr>
@@ -462,6 +627,18 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="viber ant25fr"><td>Viber <span class="ver">1.2</span></td>
       <td><a href="https://github.com/ant25fr/viber" target="_blank" rel="noopener">ant25fr</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="VIBER/VIBER.zip" download>DOWNLOAD</a> <a class="src" href="VIBER/VIBER-source.zip" download>source</a></td></tr>
+    <tr data-n="vnl-1 pianomansam"><td>VNL-1 <span class="ver">0.9.2</span></td>
+      <td><a href="https://github.com/pianomansam/fm1-vnl" target="_blank" rel="noopener">pianomansam</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="VNL1/VNL1.zip" download>DOWNLOAD</a> <a class="src" href="VNL1/VNL1-source.zip" download>source</a></td></tr>
+    <tr data-n="volna m_bougrimoff"><td>Volna <span class="ver">1.1</span></td>
+      <td><a href="https://github.com/MaxMaximoff/volna" target="_blank" rel="noopener">M_Bougrimoff</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="VOLNA/VOLNA.zip" download>DOWNLOAD</a> <a class="src" href="VOLNA/VOLNA-source.zip" download>source</a></td></tr>
+    <tr data-n="walzwerk hacha"><td>Walzwerk <span class="ver">1.0</span></td>
+      <td><a href="https://github.com/hacha/walzwerk" target="_blank" rel="noopener">hacha</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="WALZWERK/WALZWERK.zip" download>DOWNLOAD</a> <a class="src" href="WALZWERK/WALZWERK-source.zip" download>source</a></td></tr>
+    <tr data-n="wanderer nicholas james / low vision music"><td>Wanderer <span class="ver">1.4.0</span></td>
+      <td><a href="https://github.com/spinnicholas/lvm-wanderer-fm1" target="_blank" rel="noopener">Nicholas James / Low Vision Music</a> <span class="ver">GPL</span></td><td><span class="chip ok">starts ok</span> <span class="chip ok">MIDI</span></td>
+      <td><a class="btn sm" href="WANDERER/WANDERER.zip" download>DOWNLOAD</a> <a class="src" href="WANDERER/WANDERER-source.zip" download>source</a></td></tr>
     <tr data-n="waveloop eli7vh"><td>WaveLoop <span class="ver">1.0.5</span></td>
       <td><a href="https://github.com/ELI7VH/Felucca" target="_blank" rel="noopener">ELI7VH</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="WAVELOOP/WAVELOOP.zip" download>DOWNLOAD</a> <a class="src" href="WAVELOOP/WAVELOOP-source.zip" download>source</a></td></tr>
@@ -474,11 +651,14 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <tr data-n="zen-1 aceyprime"><td>ZEN-1 <span class="ver">1.2</span></td>
       <td><a href="https://github.com/aceyprime/zen-1" target="_blank" rel="noopener">aceyprime</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="ZEN/ZEN.zip" download>DOWNLOAD</a> <a class="src" href="ZEN/ZEN-source.zip" download>source</a></td></tr>
+    <tr data-n="zenith-1 polystellarflow"><td>Zenith-1 <span class="ver">1.0</span></td>
+      <td><a href="https://github.com/sparky480v/zenith-1" target="_blank" rel="noopener">Polystellarflow</a> <span class="ver">MPL</span></td><td><span class="chip ok">starts ok</span></td>
+      <td><a class="btn sm" href="ZENITH1/ZENITH1.zip" download>DOWNLOAD</a> <a class="src" href="ZENITH1/ZENITH1-source.zip" download>source</a></td></tr>
     <tr data-n="zp-12 zvenson"><td>ZP-12 <span class="ver">2.5</span></td>
       <td><a href="https://github.com/zvenson/zp12" target="_blank" rel="noopener">zvenson</a> <span class="ver">GPL</span></td><td><span class="chip">untested</span> <span class="chip ok">MIDI</span></td>
       <td><a class="btn sm" href="ZP12/ZP12.zip" download>DOWNLOAD</a> <a class="src" href="ZP12/ZP12-source.zip" download>source</a></td></tr>
   </table></div>
-  <p class="note">Every one keeps its original authors' credits and licence. "source" is the code the build was made from, with the porting changes. The menu shows up to 160 firmwares (release 1.1).
+  <p class="note">Every one keeps its original authors' credits and licence. "source" is the code the build was made from, with the porting changes.
   <span class="chip ok">MIDI</span> = the Teensy's USB works as a MIDI port, in and out (plug it into a computer). The FM-1's own MIDI jack works as MIDI in too, with Mod Swapper 1.2 (<a href="../webapp/installer/">installer</a>).</p>
 </section>
 
@@ -504,7 +684,7 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
     <li>Copy that <kbd>ROMS</kbd> folder to the top of your SD card. If the card asks, let the files go in with the ones already there.</li>
     <li>Card back in the Teensy, switch the FM-1 on, pick the port in the menu.</li>
   </ol>
-  <p class="note">Each port is one file, <kbd>NAME.R1</kbd>. To remove a port, delete it from <kbd>ROMS</kbd>. The menu shows up to 160 ports, BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.</p>
+  <p class="note">Each port is one file, <kbd>NAME.R1</kbd>. To remove a port, delete it from <kbd>ROMS</kbd>. The menu shows BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.</p>
   <p class="note">One entry per firmware, kept up to date with its newest version. Got <kbd>X0X13.R1</kbd> or <kbd>JIANT10.R1</kbd> from before? Delete them: <kbd>X0X.R1</kbd> and <kbd>JIANT.R1</kbd> are the newest versions now.</p>
 </section>
 
@@ -529,7 +709,11 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
           <option>JIANT FM 10.8.42</option>
           <option>SLOOP 2.8.5</option>
           <option>X0X 1.3</option>
+          <option>A22 1.0.1</option>
+          <option>AETHER 2.0.4</option>
+          <option>AGTDECK 0.6.3</option>
           <option>Aisling 1.6.1 (untested)</option>
+          <option>ALTER 1.1</option>
           <option>AMB-1 1.3.2 (untested)</option>
           <option>amb-pond 0.1.2 (untested)</option>
           <option>Araminta 4.8 (untested)</option>
@@ -537,75 +721,114 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
           <option>Arcturus S6 1.7 (untested)</option>
           <option>ARP WAV 09 1.0.7 (untested)</option>
           <option>ARTIHIVE 2.0.6 (untested)</option>
+          <option>ATEK303 1.6.1</option>
           <option>B3 ORGAN 0.6.1 (untested)</option>
+          <option>Berlinan 0.5.1</option>
           <option>BIT-1 0.1 (untested)</option>
+          <option>Blop 1.1.0</option>
           <option>Blues Box 2.2.3 (untested)</option>
           <option>Bytemania 1.3.3 (untested)</option>
           <option>Caravel 1.2.0 (untested)</option>
+          <option>Carnac 0.9.6</option>
           <option>Castletunia 1.4.1 (untested)</option>
+          <option>Chimera Vocal 1.2.0</option>
           <option>Chipbox 1.7.0-signatureshowcase (untested)</option>
+          <option>CHOPPAH 1.6</option>
           <option>ChoralRoot 0.46 (untested)</option>
+          <option>Clair Piano 1.1</option>
+          <option>Clavioline 1.3</option>
           <option>CLIPPER 1.3.1 (untested)</option>
           <option>CONDUCTOR 1.0 (untested)</option>
+          <option>COQUI 1.1.2</option>
           <option>CoralFlower 0.7.1 (untested)</option>
           <option>CS-1 2026.10 (untested)</option>
+          <option>CTL-1 1.1.1</option>
           <option>CTY-1 0.1 (untested)</option>
           <option>CULTBOX 1.2 (untested)</option>
+          <option>DABKE 0.22-beta</option>
           <option>Dark-1 1.0.7 (untested)</option>
           <option>Del Rio 1.0.1 (untested)</option>
           <option>Demake 0.4.25 (untested)</option>
           <option>DRIFT 0.9.6 (untested)</option>
           <option>Drumlab 1.0.0-graduationday (untested)</option>
+          <option>Drumtonic 0.9.10</option>
           <option>Dub-1 1.5.0 (untested)</option>
+          <option>DUBPLATE 0.9.4</option>
           <option>Duell 1.3.7 (untested)</option>
           <option>Dungeon Tracker 1.5 (untested)</option>
+          <option>DØG-5 0.5.1</option>
+          <option>EchoField 0.2.15</option>
           <option>ECO-1 0.1 (untested)</option>
           <option>Elixir 1.5.4 (untested)</option>
           <option>ESTAMPIE 0.4.0 (untested)</option>
+          <option>Faded Signal 3.7</option>
           <option>Fart Machine 1.1.0 (untested)</option>
           <option>Felucca Rainbow 1.1.5 (untested)</option>
           <option>Fimba 0.7.0 (untested)</option>
           <option>FLAT-20 0.3.2 (untested)</option>
           <option>FLOYD 2.4 (untested)</option>
           <option>FM-106 1.02 (untested)</option>
+          <option>FM1 Pocket Tutor 0.7</option>
           <option>FM1 Quest 43 (untested)</option>
+          <option>FM1 YOGA 1.0</option>
           <option>FM1-800 0.12.5 (untested)</option>
+          <option>fm1-chord 0.3</option>
           <option>FMav-1 0.6.4 (untested)</option>
+          <option>FMDj 2026.10.22</option>
           <option>FMEL-1 1.3 (untested)</option>
           <option>FMini-1 2.6.0 (untested)</option>
+          <option>FMini-1 Pro 1.0.3</option>
+          <option>FMKick 0.5.1</option>
           <option>FoMni 0.5 (untested)</option>
           <option>FRASIL 3.4.1 (untested)</option>
           <option>Frodhes 0.9.14 (untested)</option>
           <option>FuMi-1 1.1.1 (untested)</option>
+          <option>GABBERKIX 1.1.0</option>
           <option>GammaWave 1.2.1 (untested)</option>
           <option>Ghoulbox 2.4 (untested)</option>
+          <option>GL!TCH 3.2</option>
           <option>Golana 1.3 (untested)</option>
           <option>Golana DZ Edition 0.1.0-beta (untested)</option>
           <option>GR!MM 2.0 (untested)</option>
           <option>GRAV-1 0.1 (untested)</option>
           <option>Guru-600 1.4.0 (untested)</option>
+          <option>h1 0.4.0</option>
           <option>HADAL-1 1.0.1 (untested)</option>
           <option>HERA 1.1 (untested)</option>
           <option>Hortator 1.0.1 (untested)</option>
+          <option>Hortator-BT 1.0.1</option>
           <option>HYP-1 1.5.70 (untested)</option>
           <option>JAMTRACK 0.2.3 (untested)</option>
           <option>Juicy 0.1 (untested)</option>
           <option>K-WASUB 1.2.7b (untested)</option>
           <option>KARMA 3.1.6 (untested)</option>
           <option>KAWA 0.9 (untested)</option>
+          <option>keySTEP ONE 0.5.42</option>
           <option>Kurzhaar, der Basshund 1.1 (untested)</option>
+          <option>LOAF BREAKER 0.9.78</option>
           <option>LOF-1 0.1 (untested)</option>
+          <option>Loom FM-1 1.8.9.1</option>
+          <option>LOOM-8 0.42.1</option>
+          <option>LOOPHEADS 0.1.3</option>
+          <option>M-Vance 4.4.1</option>
+          <option>M-Vsynth2 1.8</option>
           <option>Makohai 1.4 (untested)</option>
           <option>MAKU 1.0 (untested)</option>
           <option>Manta 1.1 (untested)</option>
           <option>Melodee 1.6.1 (untested)</option>
+          <option>Mighty Arcade 1.0</option>
+          <option>Mighty Arp 1.5</option>
           <option>Min-1 0.2.1 (untested)</option>
           <option>Mini-Ju08 08-1.00 (untested)</option>
           <option>Mini-Tone 1.0.5 (untested)</option>
           <option>MNM1 1.0.1 (untested)</option>
+          <option>MODELAR 0.3</option>
           <option>MONK-1 0.10 (untested)</option>
           <option>MONO2K 1.13 (untested)</option>
+          <option>Monodrone 1.5</option>
           <option>Morpheus 1.0.0 (untested)</option>
+          <option>MOSS-1 1.0</option>
+          <option>Mumble 0.1.1</option>
           <option>Mutable Dreams 1.0 (untested)</option>
           <option>Nachtfahrt 1.0.2 (untested)</option>
           <option>Nano Freak 3.0.1 (untested)</option>
@@ -613,13 +836,21 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
           <option>Niagara 0.3.1 (untested)</option>
           <option>NOIZ DEMONS 666 (untested)</option>
           <option>OberVave 3.5.4 (untested)</option>
+          <option>Obscura Line 1.1</option>
+          <option>OFFWORLD 0.7.0</option>
           <option>ORBIT 1.0.1B (untested)</option>
           <option>P-Vox 1.0-7869 (untested)</option>
+          <option>PaperLagoon 1.2</option>
+          <option>Patchwerk 1.0.3</option>
           <option>Penumbra 1.12 (untested)</option>
           <option>PERF-1 0.17.0 (untested)</option>
+          <option>Polly 0.6.5</option>
           <option>PurpleMonkey 0.12 (untested)</option>
           <option>Quantum GammaWave 2.3.16 (untested)</option>
+          <option>Quartet 3.2</option>
+          <option>QUARTZ 0.11</option>
           <option>Ravel 1.46.0 (untested)</option>
+          <option>RhinoTiger 1.3</option>
           <option>S1Vave 2.0.1 (untested)</option>
           <option>SAMSARA 1.0.0 (untested)</option>
           <option>Sardine 1.0.6 (untested)</option>
@@ -636,15 +867,24 @@ pre.prompt { background: #000; color: #fff; padding: 12px; font: 13px/1.45 ui-mo
           <option>Smileyface 1.3.0-tutorialtime (untested)</option>
           <option>SPAMPY 1.2-r080 (untested)</option>
           <option>SPLITMILK 1.0 (untested)</option>
+          <option>Stranger Synth 1.0</option>
+          <option>SY1 1.0.0</option>
+          <option>TastyWaves 1.0.1</option>
+          <option>Textura 0.3.0</option>
           <option>TONITOR 2026.11.10 (untested)</option>
           <option>TRAPSTATION OS 1.1.0.2 (untested)</option>
           <option>TRIBE 0.3 (untested)</option>
           <option>Unholy Union 0.2.3 (untested)</option>
           <option>Vallée 0.9.1-alpha (untested)</option>
           <option>Viber 1.2 (untested)</option>
+          <option>VNL-1 0.9.2</option>
+          <option>Volna 1.1</option>
+          <option>Walzwerk 1.0</option>
+          <option>Wanderer 1.4.0</option>
           <option>WaveLoop 1.0.5 (untested)</option>
           <option>X0X RMX 1.1.0 (untested)</option>
           <option>ZEN-1 1.2 (untested)</option>
+          <option>Zenith-1 1.0</option>
           <option>ZP-12 2.5 (untested)</option>
           <option>My own port</option>
         </select></label>

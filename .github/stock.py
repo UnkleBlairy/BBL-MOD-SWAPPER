@@ -35,7 +35,11 @@ links = [l for l in every("payment_links") if l["metadata"].get("run") == A.run]
 sold = {}
 for l in links:
     sold[l["id"]] = sum(1 for s in every(f"checkout/sessions?payment_link={l['id']}&status=complete") if s["payment_status"] == "paid")
-total = sum(sold.values()); left = max(0, A.cap - total)
+# units sold outside Stripe (UK + EU on eBay): one number in ebay_sold.txt beside stock.json
+ebay = 0
+try: ebay = int(open(os.path.join(os.path.dirname(os.path.abspath(A.out)), "ebay_sold.txt")).read())
+except FileNotFoundError: pass
+total = sum(sold.values()) + ebay; left = max(0, A.cap - total)
 print(f"run {A.run}: {total} sold of {A.cap}, {left} left, {len(links)} links")
 for l in links:
     if left == 0:

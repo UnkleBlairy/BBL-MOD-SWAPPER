@@ -1,19 +1,9 @@
 {
- "mode": "run1",
+ "mode": "wait",
  "run": "1",
  "cap": 30,
- "links": {
-  "READY TO GO|AUSTRALIA": "https://buy.stripe.com/test_5kQ8wOfne9NIdPW5DP7wA0c",
-  "MOD ONLY|AUSTRALIA": "https://buy.stripe.com/test_28EaEW1wo4to13a6HT7wA0d",
-  "READY TO GO|NEW ZEALAND": "https://buy.stripe.com/test_3cIeVccb22lgaDK3vH7wA0e",
-  "MOD ONLY|NEW ZEALAND": "https://buy.stripe.com/test_9B6bJ0fnecZUaDKaY97wA0f",
-  "READY TO GO|ASIA PACIFIC": "https://buy.stripe.com/test_00w6oGcb2f82cLS3vH7wA0g",
-  "MOD ONLY|ASIA PACIFIC": "https://buy.stripe.com/test_dRmbJ0ejaf824fmaY97wA0h",
-  "READY TO GO|USA / CANADA": "https://buy.stripe.com/test_3cI9ASb6Y5xsh28c2d7wA0i",
-  "MOD ONLY|USA / CANADA": "https://buy.stripe.com/test_fZufZgdf66Bw5jq8Q17wA0j",
-  "READY TO GO|UK / EUROPE": "https://buy.stripe.com/test_4gM28qcb2aRMbHO1nz7wA0k",
-  "MOD ONLY|UK / EUROPE": "https://buy.stripe.com/test_00w6oG0sk8JE5jqfep7wA0l",
-  "READY TO GO|REST OF WORLD": "https://buy.stripe.com/test_4gM28q2As1hc8vCaY97wA0m",
-  "MOD ONLY|REST OF WORLD": "https://buy.stripe.com/test_bJe14m2As2lgh28d6h7wA0n"
+ "locked": {
+  "iv": "mFOKC7qioZfgAFgo",
+  "ct": "LpFcq_Bz4fcpnnFIHY6alqrplGZ6OJ6Uet4fzyKs1N0F6hc2QV9XsXE9TzFMZZtfVeoiQ1K2By-Pgz8RvgVToqO6wx1Z1fwrimEgHe9xMYxwW4pJgYLICt9uGUuK9Ur1jKvqrB5AMau0WYK5urcKI-emrI9x_uvbNlzvq3cR4oYZi4aO8BlSLt65kVei1xLYaHT1ntjfU0kTH8kCdEhh1Qbkn-4aZKb2BH3CVgZWgql2K_3QnpkDNxdOf-EovQcvzrLyTrVzLAbkb14mbOve0nIicrtwywpHPax9LzdACM2f9WmP2ieU-W_YdorU6rUGniznLoTWMVApoaE-2uISb3wnBBuj90CDqEGU7Kq0TN8hBBFaTQ1uKiwI8MLkNR4O7YskaZIdxm-rgomSBsjBZ_Zp9zeso9DUvxXhBjVxTwc0CCFD0uzMpWttLI2eDJrED4vkbiz8t64FMoJZPVrU0OukE3UfUwACBuf7ugHVWBo-VAjoLZ0mo7i6tcLnd34z6XXF5c4IZ9v6g85-2Ht6kkJvfYgO7GQ4hyTNws4Ju66oOedZfQsGvegANdTzeyj54r2wTYetU__SDgbnZfJT0__Xpp5O-Vluxpr-4fdvDPVCIHmLBlIEhaS1viOWZ1FYv6KOR6kEYCJS5W_7OFd-KIVNPrjF4eTmy7FrvK_zR6H2i9QhuQVel-ewXyjAIxPd-9b1f10WRiZ3PwHk2-n0bI6GuwdGQHpnZsLH3EvJFh_bFEPWjP6ehCrQSzxlrXmeds0nitvM2a5mSZ5XVQU55c4GS5ZsxqLV83qI0Iz3nxl8TNRlV7PfaRLJaGju8h72ZaYRIv1rnfkFV2ja23STSODtLZB0gbjnJ1f3JLdaMEefhdv9xmn8rp0dCZfnOcMZdW9FA_tnMirEw_2sIHU4K-lI9QCsf3-1wj8jIvV2ge7CjrHVAyTHqQLyo1CR2NOUORp46v6ICXyAFRTLph5gTV5sU8pE4Zn5WOeYiPR-5fw2VAfFza2VB86n3pCrYiez5yG4ariZ1_xQgg7pl4gL8aLNQ9Ke6yQolyygdIbQUeYt794NZS4YA_9pNMaVsyWFcEVT-sIMgABmm_O4cvQWbfLStiDFYutNzdw5phy0CFDpEhwYgyZxF53Xqq4RO0q6Guro3BaCqZgcYM8YEU9Bn7XJtjJyGvNuh7wAmxW8DLm18UV2M4x9hlzVM7-dbA86Kg5U1lrDljzsroQB4Q"
  }
 }

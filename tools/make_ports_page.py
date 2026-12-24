@@ -75,14 +75,14 @@ MORE.sort(key=lambda r: r[1].lower())
 SRC = "https://github.com/UnkleBlairy/BBL-MOD-SWAPPER/tree/gh-pages/source/ports/"
 # one list: the popular ones first (porter-tested), then the rest A-Z (untested)
 ROWS = [(st, n, v, by, link, "GPL", f"{SRC}{st.lower()}", "porter tested") for st, n, v, by, link, what, status in PORTS] + \
-       [(st, n, v, own, url, lic, f"{st}/{st}-source.zip", "untested") for st, n, v, own, url, lic, *_ in MORE]
+       [(st, n, v, own, url, lic, f"{st}/{st}-source.zip", "starts ok" if x[1:2] == ["STARTED"] else "untested") for st, n, v, own, url, lic, *x in MORE]
 MIDI = {r[0] for r in MORE if r[6:7] == ["MIDI"]} | {r[0] for r in PORTS}   # (with the top four) rebuilt with MIDI (USB + the FM-1's jack), 28 Nov 2026
 # BBL Jam Box first (Blairy's), the rest A to Z, as the menu
 ROWS.sort(key=lambda r: (r[0] != "JAMBOX", r[1].casefold()))
 rows = []
 for stem, name, ver, owner, url, lic, src, stat in ROWS:
     dl = ' download' if src.endswith('.zip') else ' target="_blank" rel="noopener"'
-    cls = "chip ok" if stat == "porter tested" else "chip"
+    cls = "chip" if stat == "untested" else "chip ok"
     rows.append(f"""    <tr data-n="{html.escape((name + ' ' + owner).lower())}"><td>{html.escape(name)} <span class="ver">{html.escape(ver)}</span></td>
       <td><a href="{url}" target="_blank" rel="noopener">{html.escape(owner)}</a> <span class="ver">{lic}</span></td><td><span class="{cls}">{stat}</span>{' <span class="chip ok">MIDI</span>' if stem in MIDI else ''}</td>
       <td><a class="btn sm" href="{stem}/{stem}.zip" download>DOWNLOAD</a> <a class="src" href="{src}"{dl}>source</a></td></tr>""")
@@ -100,7 +100,7 @@ for stem, name, ver, *_ in ROWS:
     latest[stem] = {"name": name, "version": ver, "crc": "%08x" % struct.unpack_from("<I", h, 16)[0]}
 RETIRED = {"X0X13": "X0X", "JIANT10": "JIANT"}   # old duplicates: the card updater offers to remove them
 json.dump({"ports": latest, "retired": RETIRED}, open(os.path.join(ROOT, "ports/latest.json"), "w"), indent=0)
-opts = "\n".join([f'          <option>{html.escape(n)} {v}</option>' for _, n, v, *_ in PORTS] + [f'          <option>{html.escape(n)} {v} (untested)</option>' for _, n, v, *_ in MORE])
+opts = "\n".join([f'          <option>{html.escape(n)} {v}</option>' for _, n, v, *_ in PORTS] + [f'          <option>{html.escape(n)} {v}{"" if x[7:8] == ["STARTED"] else " (untested)"}</option>' for x in MORE for n, v in [x[1:3]]])
 
 body = f"""{css}</style>
 </head>
@@ -120,13 +120,13 @@ body = f"""{css}</style>
 <section class="pop" id="list">
   <h2>Ports ({len(ROWS)})</h2>
   <p><button class="btn big" type="button" id="all">DOWNLOAD ALL</button><span class="size" id="all-size">every port on this page, in one zip</span></p>
-  <p class="note"><b>porter tested</b> = its porter ran it on a Mod Swapper. <b class="pink">untested</b> = built but not tried on hardware yet: some will work, some won't. Tried one? <a href="#report">Tell us</a>, it helps everyone.</p>
+  <p class="note"><b>porter tested</b> = its porter ran it on a Mod Swapper. <b>starts ok</b> = it started and ran on a Mod Swapper, but hasn't been played much yet. <b class="pink">untested</b> = built but not tried on hardware yet: some will work, some won't. Tried one? <a href="#report">Tell us</a>, it helps everyone.</p>
   <input id="find" type="search" placeholder="Search {len(ROWS)} ports by name or author..." aria-label="Search ports">
   <div class="tbl"><table>
     <tr><th>Port</th><th>Original by</th><th>Status</th><th></th></tr>
 {chr(10).join(rows)}
   </table></div>
-  <p class="note">Every one keeps its original authors' credits and licence. "source" is the code the build was made from, with the porting changes. The menu shows up to 160 firmwares (release 1.1).
+  <p class="note">Every one keeps its original authors' credits and licence. "source" is the code the build was made from, with the porting changes.
   <span class="chip ok">MIDI</span> = the Teensy's USB works as a MIDI port, in and out (plug it into a computer). The FM-1's own MIDI jack works as MIDI in too, with Mod Swapper 1.2 (<a href="../webapp/installer/">installer</a>).</p>
 </section>
 
@@ -152,7 +152,7 @@ body = f"""{css}</style>
     <li>Copy that <kbd>ROMS</kbd> folder to the top of your SD card. If the card asks, let the files go in with the ones already there.</li>
     <li>Card back in the Teensy, switch the FM-1 on, pick the port in the menu.</li>
   </ol>
-  <p class="note">Each port is one file, <kbd>NAME.R1</kbd>. To remove a port, delete it from <kbd>ROMS</kbd>. The menu shows up to 160 ports, BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.</p>
+  <p class="note">Each port is one file, <kbd>NAME.R1</kbd>. To remove a port, delete it from <kbd>ROMS</kbd>. The menu shows BBL Jam Box first, the rest A to Z. Port files from before release 1.3 don't show: download them again.</p>
   <p class="note">One entry per firmware, kept up to date with its newest version. Got <kbd>X0X13.R1</kbd> or <kbd>JIANT10.R1</kbd> from before? Delete them: <kbd>X0X.R1</kbd> and <kbd>JIANT.R1</kbd> are the newest versions now.</p>
 </section>
 

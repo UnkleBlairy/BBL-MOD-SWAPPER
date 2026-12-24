@@ -5,10 +5,30 @@
 "version": "1.0.1",
 "crc": "2673692c"
 },
+"A22": {
+"name": "A22",
+"version": "1.0.1",
+"crc": "59e9b63d"
+},
+"AETHER": {
+"name": "AETHER",
+"version": "2.0.4",
+"crc": "48d76a0e"
+},
+"AGTDECK": {
+"name": "AGTDECK",
+"version": "0.6.3",
+"crc": "cd4ae1fd"
+},
 "AISLING": {
 "name": "Aisling",
 "version": "1.6.1",
 "crc": "82d62085"
+},
+"ALTER": {
+"name": "ALTER",
+"version": "1.1",
+"crc": "e4e6d3bc"
 },
 "AMB1": {
 "name": "AMB-1",
@@ -45,15 +65,30 @@
 "version": "2.0.6",
 "crc": "49ab176b"
 },
+"ATEK303": {
+"name": "ATEK303",
+"version": "1.6.1",
+"crc": "bd297b12"
+},
 "B3ORGAN": {
 "name": "B3 ORGAN",
 "version": "0.6.1",
 "crc": "f782f17d"
 },
+"BERLINAN": {
+"name": "Berlinan",
+"version": "0.5.1",
+"crc": "dc0a6dd5"
+},
 "BIT1": {
 "name": "BIT-1",
 "version": "0.1",
 "crc": "d790ae23"
+},
+"BLOP": {
+"name": "Blop",
+"version": "1.1.0",
+"crc": "9c8ea52b"
 },
 "BLUESBOX": {
 "name": "Blues Box",
@@ -70,20 +105,45 @@
 "version": "1.2.0",
 "crc": "44871022"
 },
+"CARNAC": {
+"name": "Carnac",
+"version": "0.9.6",
+"crc": "eded3ff1"
+},
 "CASTLETU": {
 "name": "Castletunia",
 "version": "1.4.1",
 "crc": "8f17ba7d"
+},
+"CHIMERA": {
+"name": "Chimera Vocal",
+"version": "1.2.0",
+"crc": "75288b1f"
 },
 "CHIPBOX": {
 "name": "Chipbox",
 "version": "1.7.0-signatureshowcase",
 "crc": "08f2db91"
 },
+"CHOPPAH": {
+"name": "CHOPPAH",
+"version": "1.6",
+"crc": "ac435b13"
+},
 "CHORALRT": {
 "name": "ChoralRoot",
 "version": "0.46",
 "crc": "3c908bde"
+},
+"CLAIRPIA": {
+"name": "Clair Piano",
+"version": "1.1",
+"crc": "8f9552ad"
+},
+"CLAVIOLI": {
+"name": "Clavioline",
+"version": "1.3",
+"crc": "927bfb53"
 },
 "CLIPPER": {
 "name": "CLIPPER",
@@ -95,6 +155,11 @@
 "version": "1.0",
 "crc": "d07b9d6a"
 },
+"COQUI": {
+"name": "COQUI",
+"version": "1.1.2",
+"crc": "3c4cdac2"
+},
 "CORALFLW": {
 "name": "CoralFlower",
 "version": "0.7.1",
@@ -105,6 +170,11 @@
 "version": "2026.10",
 "crc": "ec8b5c94"
 },
+"CTL": {
+"name": "CTL-1",
+"version": "1.1.1",
+"crc": "32905d42"
+},
 "CTY1": {
 "name": "CTY-1",
 "version": "0.1",
@@ -114,6 +184,11 @@
 "name": "CULTBOX",
 "version": "1.2",
 "crc": "c6e61d52"
+},
+"DABKE": {
+"name": "DABKE",
+"version": "0.22-beta",
+"crc": "1678472d"
 },
 "DARK1": {
 "name": "Dark-1",
@@ -140,10 +215,20 @@
 "version": "1.0.0-graduationday",
 "crc": "1dc6b1a3"
 },
+"DRUMTONI": {
+"name": "Drumtonic",
+"version": "0.9.10",
+"crc": "3e5f17a7"
+},
 "DUB1": {
 "name": "Dub-1",
 "version": "1.5.0",
 "crc": "b9994820"
+},
+"DUBPLATE": {
+"name": "DUBPLATE",
+"version": "0.9.4",
+"crc": "ed8a0cb9"
 },
 "DUELL": {
 "name": "Duell",
@@ -154,6 +239,16 @@
 "name": "Dungeon Tracker",
 "version": "1.5",
 "crc": "fdd0bf0c"
+},
+"DG5": {
+"name": "D\u00d8G-5",
+"version": "0.5.1",
+"crc": "cf571120"
+},
+"ECHOFLD": {
+"name": "EchoField",
+"version": "0.2.15",
+"crc": "6533e35e"
 },
 "ECO1": {
 "name": "ECO-1",
@@ -169,6 +264,11 @@
 "name": "ESTAMPIE",
 "version": "0.4.0",
 "crc": "f3224bdd"
+},
+"FADEDSIG": {
+"name": "Faded Signal",
+"version": "3.7",
+"crc": "4d93d94a"
 },
 "FARTM": {
 "name": "Fart Machine",
@@ -205,20 +305,40 @@
 "version": "1.02",
 "crc": "fe12d5f9"
 },
+"FM1POCKE": {
+"name": "FM1 Pocket Tutor",
+"version": "0.7",
+"crc": "681b19d6"
+},
 "QUEST": {
 "name": "FM1 Quest",
 "version": "43",
 "crc": "e587f059"
+},
+"FM1YOGA": {
+"name": "FM1 YOGA",
+"version": "1.0",
+"crc": "f3c07e01"
 },
 "FM1800": {
 "name": "FM1-800",
 "version": "0.12.5",
 "crc": "639894ad"
 },
+"CHORD": {
+"name": "fm1-chord",
+"version": "0.3",
+"crc": "28bdcf92"
+},
 "FMAV1": {
 "name": "FMav-1",
 "version": "0.6.4",
 "crc": "fc7b4b69"
+},
+"FMDJ": {
+"name": "FMDj",
+"version": "2026.10.22",
+"crc": "8009ec9b"
 },
 "FMEL1": {
 "name": "FMEL-1",
@@ -229,6 +349,16 @@
 "name": "FMini-1",
 "version": "2.6.0",
 "crc": "72f0f7fa"
+},
+"FMINI1": {
+"name": "FMini-1 Pro",
+"version": "1.0.3",
+"crc": "003712bb"
+},
+"FMKICK": {
+"name": "FMKick",
+"version": "0.5.1",
+"crc": "6478cf12"
 },
 "FOMNI": {
 "name": "FoMni",
@@ -250,6 +380,11 @@
 "version": "1.1.1",
 "crc": "82387db7"
 },
+"GABBERKI": {
+"name": "GABBERKIX",
+"version": "1.1.0",
+"crc": "2db7a1c1"
+},
 "GAMMAWAV": {
 "name": "GammaWave",
 "version": "1.2.1",
@@ -259,6 +394,11 @@
 "name": "Ghoulbox",
 "version": "2.4",
 "crc": "5991c761"
+},
+"GLITCH": {
+"name": "GL!TCH",
+"version": "3.2",
+"crc": "454aeba0"
 },
 "GOLANA": {
 "name": "Golana",
@@ -285,6 +425,11 @@
 "version": "1.4.0",
 "crc": "6ae9b481"
 },
+"H1": {
+"name": "h1",
+"version": "0.4.0",
+"crc": "06fe31e4"
+},
 "HADAL1": {
 "name": "HADAL-1",
 "version": "1.0.1",
@@ -299,6 +444,11 @@
 "name": "Hortator",
 "version": "1.0.1",
 "crc": "b765d3da"
+},
+"HORTBT": {
+"name": "Hortator-BT",
+"version": "1.0.1",
+"crc": "a49e0945"
 },
 "HYP1": {
 "name": "HYP-1",
@@ -335,15 +485,50 @@
 "version": "0.9",
 "crc": "fd1d8ee0"
 },
+"KEYSTEPO": {
+"name": "keySTEP ONE",
+"version": "0.5.42",
+"crc": "b93f75c3"
+},
 "KURZHAAR": {
 "name": "Kurzhaar, der Basshund",
 "version": "1.1",
 "crc": "abd14833"
 },
+"LOAFBREA": {
+"name": "LOAF BREAKER",
+"version": "0.9.78",
+"crc": "e24adb93"
+},
 "LOF1": {
 "name": "LOF-1",
 "version": "0.1",
 "crc": "bce264d9"
+},
+"LOOMFM1": {
+"name": "Loom FM-1",
+"version": "1.8.9.1",
+"crc": "7073c28f"
+},
+"LOOM8": {
+"name": "LOOM-8",
+"version": "0.42.1",
+"crc": "4ccfd5b5"
+},
+"LOOPHEAD": {
+"name": "LOOPHEADS",
+"version": "0.1.3",
+"crc": "8ddeb618"
+},
+"MVANCE": {
+"name": "M-Vance",
+"version": "4.4.1",
+"crc": "fa9b25dc"
+},
+"MVSYNTH2": {
+"name": "M-Vsynth2",
+"version": "1.8",
+"crc": "263c03f7"
 },
 "MAKOHAI": {
 "name": "Makohai",
@@ -365,6 +550,16 @@
 "version": "1.6.1",
 "crc": "6115507f"
 },
+"MARCADE": {
+"name": "Mighty Arcade",
+"version": "1.0",
+"crc": "86a5f9da"
+},
+"MIGHTYAR": {
+"name": "Mighty Arp",
+"version": "1.5",
+"crc": "5197e64a"
+},
 "MIN1": {
 "name": "Min-1",
 "version": "0.2.1",
@@ -385,6 +580,11 @@
 "version": "1.0.1",
 "crc": "afeb4fca"
 },
+"MODELAR": {
+"name": "MODELAR",
+"version": "0.3",
+"crc": "e77402c9"
+},
 "MONK1": {
 "name": "MONK-1",
 "version": "0.10",
@@ -395,10 +595,25 @@
 "version": "1.13",
 "crc": "1b9bf7e5"
 },
+"MONODRON": {
+"name": "Monodrone",
+"version": "1.5",
+"crc": "f0feabda"
+},
 "MORPHEUS": {
 "name": "Morpheus",
 "version": "1.0.0",
 "crc": "166f7552"
+},
+"MOSS1": {
+"name": "MOSS-1",
+"version": "1.0",
+"crc": "1e2ca73d"
+},
+"MUMBLE": {
+"name": "Mumble",
+"version": "0.1.1",
+"crc": "50b0e6a5"
 },
 "MUTABLE": {
 "name": "Mutable Dreams",
@@ -435,6 +650,16 @@
 "version": "3.5.4",
 "crc": "90d980ac"
 },
+"OBSCURAL": {
+"name": "Obscura Line",
+"version": "1.1",
+"crc": "7a06e6c3"
+},
+"OFFWORLD": {
+"name": "OFFWORLD",
+"version": "0.7.0",
+"crc": "9a9c2551"
+},
 "ORBIT": {
 "name": "ORBIT",
 "version": "1.0.1B",
@@ -444,6 +669,16 @@
 "name": "P-Vox",
 "version": "1.0-7869",
 "crc": "da64cd31"
+},
+"PAPERLAG": {
+"name": "PaperLagoon",
+"version": "1.2",
+"crc": "45028b5a"
+},
+"PATCHWRK": {
+"name": "Patchwerk",
+"version": "1.0.3",
+"crc": "d26cfb83"
 },
 "PENUMBRA": {
 "name": "Penumbra",
@@ -455,6 +690,11 @@
 "version": "0.17.0",
 "crc": "2775463f"
 },
+"POLLY": {
+"name": "Polly",
+"version": "0.6.5",
+"crc": "0e85a626"
+},
 "PURPLEMK": {
 "name": "PurpleMonkey",
 "version": "0.12",
@@ -465,10 +705,25 @@
 "version": "2.3.16",
 "crc": "c057e43a"
 },
+"QUARTET": {
+"name": "Quartet",
+"version": "3.2",
+"crc": "93c3b1de"
+},
+"QUARTZ": {
+"name": "QUARTZ",
+"version": "0.11",
+"crc": "319c364e"
+},
 "RAVEL": {
 "name": "Ravel",
 "version": "1.46.0",
 "crc": "174d560d"
+},
+"RHINOTIG": {
+"name": "RhinoTiger",
+"version": "1.3",
+"crc": "660a506b"
 },
 "S1VAVE": {
 "name": "S1Vave",
@@ -555,6 +810,26 @@
 "version": "1.0",
 "crc": "15ccb01e"
 },
+"STRANGER": {
+"name": "Stranger Synth",
+"version": "1.0",
+"crc": "91853ebf"
+},
+"SY1": {
+"name": "SY1",
+"version": "1.0.0",
+"crc": "f3124804"
+},
+"TASTYWAV": {
+"name": "TastyWaves",
+"version": "1.0.1",
+"crc": "f64951f8"
+},
+"TEXTURA": {
+"name": "Textura",
+"version": "0.3.0",
+"crc": "63e9854e"
+},
 "TONITOR": {
 "name": "TONITOR",
 "version": "2026.11.10",
@@ -585,6 +860,26 @@
 "version": "1.2",
 "crc": "c21e3d25"
 },
+"VNL1": {
+"name": "VNL-1",
+"version": "0.9.2",
+"crc": "7c79f274"
+},
+"VOLNA": {
+"name": "Volna",
+"version": "1.1",
+"crc": "2a6874be"
+},
+"WALZWERK": {
+"name": "Walzwerk",
+"version": "1.0",
+"crc": "39709ad3"
+},
+"WANDERER": {
+"name": "Wanderer",
+"version": "1.4.0",
+"crc": "df848711"
+},
 "WAVELOOP": {
 "name": "WaveLoop",
 "version": "1.0.5",
@@ -604,6 +899,11 @@
 "name": "ZEN-1",
 "version": "1.2",
 "crc": "335f5e24"
+},
+"ZENITH1": {
+"name": "Zenith-1",
+"version": "1.0",
+"crc": "609e15f2"
 },
 "ZP12": {
 "name": "ZP-12",
