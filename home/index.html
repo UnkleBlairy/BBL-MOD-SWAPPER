@@ -166,9 +166,9 @@ function upd(){const w=S.mode==="wait",r=REG[S.reg];
  [...$("#rg").children].forEach((b,i)=>b.setAttribute("aria-checked",i===S.reg));
  [...$("#rg").children].forEach((b,i)=>b.lastChild.textContent="A$"+post(REG[i]));
  $("#tt").textContent="A$"+(KIT[S.kit]+post(r));$("#tb").textContent=`${S.kit} A$${KIT[S.kit]} + ${r[3]?"POST, TAX AND EBAY FEE":r[2]?"POST AND IMPORT TAX":"POST"} A$${post(r)}`;
- const left=Math.max(0,S.cap-S.sold);$("#st").textContent=S.mode==="run1"?(left?`Run 1: ${left} of ${S.cap} left`:"Run 1: sold out"):S.mode==="run2"?"Run 2: pre-order":"Join the Run 2 waitlist";
+ const left=Math.max(0,S.cap-S.sold);$("#st").textContent=S.mode==="run1"?(left?"Run 1: pre-orders open":"Run 1: sold out"):S.mode==="run2"?"Run 2: pre-order":"Join the Run 2 waitlist";
  $("#sd").textContent=S.mode==="run1"?"Pre-order now. Run 1 ships about early February.":S.mode==="run2"?"Run 1 has sold out. Run 2 is being made next: pre-order to get one from it.":"Run 1 is for everyone already on the waitlist. Join the Run 2 waitlist to hear when Run 2 opens.";
- $("#pg").replaceChildren(...(S.mode==="run1"?Array.from({length:S.cap},(_,i)=>{const x=document.createElement("i");if(i<S.sold)x.className="f";return x}):[]));
+ $("#pg").style.display="none";
  for(const s of["#sh","#rg",".tot"])$(s).style.display=w?"none":"";
  $("#pn").textContent=S.kit;$("#pc").textContent=S.col+" CASE";$("#pr").textContent="TO "+r[0];$("#pr").style.display=w?"none":"";
  $("#ye").textContent=w?"Join":r[3]?"Pay on eBay":"Pay A$"+(KIT[S.kit]+post(r));BAR.shop[2]=w?"JOIN!":"PRE-ORDER!";if(page==="shop")show()}
