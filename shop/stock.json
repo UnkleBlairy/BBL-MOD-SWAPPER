@@ -1,7 +1,8 @@
 {
  "run": "1",
  "cap": 30,
- "sold": 0,
- "left": 30,
- "open": true
+ "sold": 2,
+ "left": 28,
+ "open": true,
+ "updated": "2026-12-24T20:16:19Z"
 }
