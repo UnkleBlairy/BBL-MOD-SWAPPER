@@ -1,0 +1,8 @@
+name: knob stock
+on: workflow_dispatch
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/knob_probe.py
