@@ -327,7 +327,7 @@ new ResizeObserver(resize).observe(view);
 const $ = id => document.getElementById(id);
 function swatches(el, list, cur, onPick) {
   el.innerHTML = "";
-  for (const id of list) { const [, n, h] = COLS.find(c => c[0] === id); const b = document.createElement("button"); b.style.background = h; b.title = n; b.setAttribute("aria-label", n);
+  for (const id of list) { const [, n, h] = COLS.find(c => c[0] === id); const b = document.createElement("button"); b.style.setProperty("background", h, "important"); b.title = n; b.setAttribute("aria-label", n);
     b.setAttribute("aria-pressed", String(cur === id)); b.onclick = () => onPick(id); el.append(b); }
 }
 const dot = c => `<i class="dot" style="background:${C[c].h}"></i>`;
@@ -376,4 +376,4 @@ Promise.all([setPart("shell", "shell"), setPart("skin", "skin"), loadBoards()])
 
 
 <!--bbl-newlook--><nav class="bblbar"><a href="../home/">HOME</a><a href="../home/#p-shop">SHOP</a><a href="../home/#p-help">HELP</a></nav><!--/bbl-newlook--><!--bbl-newlook--><link rel="stylesheet" href="../style/bbl.css"><!--/bbl-newlook-->
-<style>button.opt[aria-pressed="true"],button.opt[aria-pressed="true"] *,button.chip[aria-pressed="true"]{background:#ff1494!important;color:#000!important}</style></body></html>
+<style>.swname{color:#fffbff!important}.sw button{box-shadow:0 0 0 1px #8a8488!important}button.opt[aria-pressed="true"],button.opt[aria-pressed="true"] *,button.chip[aria-pressed="true"]{background:#ff1494!important;color:#000!important}</style></body></html>
