@@ -7,5 +7,7 @@
 {"id":"CHUNK","p":"KNOBS","sh":"CHUNK","k":"10101","a":"10100","tx":"Black, white top","img":"img/ready_CHUNK.jpg","n":1},
 {"id":"TOWER","p":"KNOBS","sh":"TOWER","k":"10101","a":"10101","tx":"All black","img":"img/ready_TOWER.jpg","n":1},
 {"id":"BLADE","p":"KNOBS","sh":"BLADE","k":"10101","a":"10100","tx":"Black, white line","img":"img/ready_BLADE.jpg","n":1},
-{"id":"CHICKEN","p":"KNOBS","sh":"CHICKEN","k":"10101","a":"10100","tx":"Black, white line","img":"img/ready_CHICKEN.jpg","n":1}
+{"id":"CHICKEN","p":"KNOBS","sh":"CHICKEN","k":"10101","a":"10100","tx":"Black, white line","img":"img/ready_CHICKEN.jpg","n":1},
+{"id":"SPIN","p":"KNOBS","sh":"SPIN","k":"10101","a":"10100","tx":"Black, white dot","img":"img/ready_SPIN.jpg","n":1},
+{"id":"RACK","p":"KNOBS","sh":"RACK","k":"10101","a":"10100","tx":"Black, white line","img":"img/ready_RACK.jpg","n":1}
 ]}
